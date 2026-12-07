@@ -2,7 +2,6 @@ import XCTest
 import BurnCore
 import BurnProcessing
 import BurnMedia
-import BurnOllama
 
 final class ProcessingTests: XCTestCase {
     private func striped(width: Int = 96, height: Int = 96) throws -> PixelImage {

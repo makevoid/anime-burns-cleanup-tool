@@ -6,7 +6,7 @@ Validated on 2026-12-07 with an Apple M1 Pro, macOS 27.2.1, Swift 6.4.2, release
 
 Run `./scripts/test.sh`.
 
-Eleven tests cover:
+Eight tests cover:
 
 - Native playback surface mounted in an `NSWindow`: player attachment, replacement, controls ownership and teardown.
 - More than 75% synthetic horizontal stripe reduction, with sharp black line-art pixels unchanged.
@@ -16,8 +16,6 @@ Eleven tests cover:
 - Connected-background flattening without changing the interior subject.
 - Lossless opaque PNG round trip, orientation of pixel rows, and evidence panel dimensions/encoding.
 - Invalid parameters and cooperative cancellation.
-- COCO RLE column-major decoding, malformed input rejection, and JSON grounding.
-- Protected-point blending, mismatched-mask rejection and loopback-only Ollama endpoints.
 - A native H.264 variable-frame-rate fixture with a 90-degree display transform: exact frame count and timestamps, dimensions, duration, seek, export, atomic replacement, source-overwrite rejection, and cancellation after an encoded frame.
 
 The video regression caught two integration issues during development: zero-sample edit/drain markers must not count as frames, and edit-list-adjusted output timestamps must be used instead of raw compressed PTS. The cancellation test also exercises AVFoundation safe-save sidecar cleanup inside a private export directory.
@@ -56,7 +54,6 @@ Both original and cleaned demo files were fully decoded by ffmpeg without errors
 ## Validation boundaries
 
 - The release app builds, packages its Metal resource, and is ad-hoc signed. Initial native UI automation was blocked; the subsequent playback crash was reproduced and the fixed GUI was tested interactively. See the regression record below.
-- Ollama parser/compositor/endpoint rules are tested offline. Live Molmo inference has not been validated against a locally installed model.
 - The real demo checks cover H.264 + AAC. Other AVFoundation codecs, non-AAC conversion, HDR/color conversion and very large inputs need their own media fixtures.
 - This is an 8-bit SDR port. WebM/MKV/AVI normalization is not included. MP4 export retains the first audio track, not subtitles or auxiliary tracks.
 - H.264 output is lossy. Temporal consistency and visual preservation across every frame have not been exhaustively scored; inspect the result before using it as a production master.
@@ -65,7 +62,7 @@ Both original and cleaned demo files were fully decoded by ffmpeg without errors
 
 The user's crash report and a fresh GUI reproduction both failed immediately after pressing Play. The system log reported `failed to demangle superclass of VideoPlayerView from mangled name 'So12AVPlayerViewC'`. The abort stack entered `_AVKit_SwiftUI` during Swift superclass metadata initialization. The old executable linked `_AVKit_SwiftUI` without AVKit itself.
 
-The fix replaces `VideoPlayer` with the modular `NativeVideoPlayer` wrapper around `AVPlayerView`, with explicit AVKit linkage. The rebuilt executable links AVKit directly and no longer links `_AVKit_SwiftUI`. A regression test mounts the actual playback component inside an `NSWindow`, updates its player, and detaches it. All 11 tests pass.
+The fix replaces `VideoPlayer` with the modular `NativeVideoPlayer` wrapper around `AVPlayerView`, with explicit AVKit linkage. The rebuilt executable links AVKit directly and no longer links `_AVKit_SwiftUI`. A regression test mounts the actual playback component inside an `NSWindow`, updates its player, and detaches it. The regression suite passed at the time of that verification.
 
 Verified interactively in the packaged release app:
 

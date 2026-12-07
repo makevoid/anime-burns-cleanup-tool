@@ -4,14 +4,12 @@ import AVFoundation
 import UniformTypeIdentifiers
 import BurnCore
 import BurnMedia
-import BurnOllama
 
 @MainActor
 final class InspectorViewModel: ObservableObject {
     let services: AppServices
     @Published var options = CleanupOptions()
     @Published var mode: InspectionMode = .cleaned
-    @Published var inspectCleaned = false
     @Published var splitEnabled = true
     @Published var split = 0.5
     @Published var zoom = 0.0
@@ -23,6 +21,7 @@ final class InspectorViewModel: ObservableObject {
     @Published private(set) var original: PixelImage?
     @Published private(set) var originalCG: CGImage?
     @Published private(set) var displayCG: CGImage?
+    @Published private(set) var comparisonCG: CGImage?
     @Published private(set) var snapshot: AnalysisSnapshot?
     @Published private(set) var video: VideoSource?
     @Published private(set) var fileURL: URL?
@@ -36,13 +35,7 @@ final class InspectorViewModel: ObservableObject {
     @Published var error: String?
     // Preferences (Settings window), persisted between launches.
     private static let defaults = UserDefaults.standard
-    @Published var ollamaURL = defaults.string(forKey: "ollamaURL") ?? "http://127.0.0.1:11434" { didSet { Self.defaults.set(ollamaURL, forKey: "ollamaURL") } }
-    @Published var ollamaModel = defaults.string(forKey: "ollamaModel") ?? "molmo3:4b" { didSet { Self.defaults.set(ollamaModel, forKey: "ollamaModel") } }
-    @Published var deepSigma = defaults.object(forKey: "deepSigma") as? Float ?? 11.5 { didSet { Self.defaults.set(deepSigma, forKey: "deepSigma") } }
-    @Published var protectRadius = defaults.object(forKey: "protectRadius") as? Double ?? 68.0 { didSet { Self.defaults.set(protectRadius, forKey: "protectRadius") } }
-    @Published var deepBackground = defaults.object(forKey: "deepBackground") as? Bool ?? true { didSet { Self.defaults.set(deepBackground, forKey: "deepBackground") } }
     @Published var bitrate = defaults.object(forKey: "bitrate") as? Int ?? 35_000_000 { didSet { Self.defaults.set(bitrate, forKey: "bitrate") } }
-    @Published private(set) var maskOverlay: PixelImage?
     let player = AVPlayer()
     private var displayPixels: PixelImage?
     private var processingTask: Task<Void, Never>?
@@ -52,6 +45,8 @@ final class InspectorViewModel: ObservableObject {
     private var renderRevision = UUID()
     var engineName: String { services.processor.name }
     var canExport: Bool { snapshot != nil && !processing && !working && !rendering }
+    var canCompare: Bool { original != nil && mode != .original && !playing }
+    var showsComparison: Bool { canCompare && splitEnabled }
     init(services: AppServices = AppServices()) { self.services = services }
 
     func openPanel() {
@@ -86,7 +81,8 @@ final class InspectorViewModel: ObservableObject {
         } catch { self.error = error.localizedDescription }
     }
     private func install(_ image: PixelImage) {
-        original = image; originalCG = try? image.cgImage(); displayCG = originalCG; snapshot = nil; maskOverlay = nil
+        original = image; originalCG = try? image.cgImage(); displayCG = originalCG; snapshot = nil
+        comparisonCG = originalCG
         probe = CGPoint(x: image.width / 2, y: image.height / 2)
         reference = services.analyzer.reference(in: image, x: image.width / 2, y: image.height / 2, halfBox: 12)
     }
@@ -95,7 +91,7 @@ final class InspectorViewModel: ObservableObject {
     }
     func process() {
         guard let original, !working else { return }
-        cancelPreview(); processing = true; maskOverlay = nil; snapshot = nil
+        cancelPreview(); processing = true; snapshot = nil
         let ticket = UUID(); revision = ticket
         let options = options, coordinator = services.coordinator
         status = "Processing with \(engineName)…"
@@ -118,12 +114,13 @@ final class InspectorViewModel: ObservableObject {
     func render() {
         guard let original, let snapshot else { return }
         renderTask?.cancel(); let ticket = UUID(); renderRevision = ticket; rendering = true
-        let mode = mode, inspectCleaned = inspectCleaned, reference = reference, gain = gain, period = period, options = options, overlay = maskOverlay
+        let mode = mode, reference = reference, gain = gain, period = period, options = options
         renderTask = Task {
             do {
-                let pixels = try await services.coordinator.render(original, snapshot: snapshot, mode: mode, inspectCleaned: inspectCleaned, reference: reference, gain: gain, period: period, options: options, overlay: overlay)
+                let pixels = try await services.coordinator.render(original, snapshot: snapshot, mode: mode, reference: reference, gain: gain, period: period, options: options)
                 guard ticket == renderRevision, !Task.isCancelled else { return }
-                displayPixels = pixels; displayCG = try pixels.cgImage(); rendering = false
+                let before = try pixels.original.cgImage(), after = try pixels.cleaned.cgImage()
+                displayPixels = pixels.cleaned; comparisonCG = before; displayCG = after; rendering = false
             } catch { if ticket == renderRevision { rendering = false; if !(error is CancellationError) { self.error = error.localizedDescription } } }
         }
     }
@@ -191,36 +188,6 @@ final class InspectorViewModel: ObservableObject {
                     Task { @MainActor [weak self] in self?.progress = value }
                 }
                 working = false; status = String(format: "Saved %@ · %.1f fps", url.lastPathComponent, Double(video.frameCount) / Date().timeIntervalSince(start))
-            } catch { finish(error) }
-        }
-    }
-    func checkOllama() {
-        guard !working else { return }
-        working = true
-        operationTask = Task { [self] in
-            do { status = try await client().status(model: ollamaModel); working = false } catch { finish(error) }
-        }
-    }
-    private func client() throws -> OllamaClient {
-        guard let url = URL(string: ollamaURL) else { throw BurnError.message("Invalid Ollama URL.") }
-        return try OllamaClient(baseURL: url)
-    }
-    func deepClean() {
-        guard canExport, let original, let snapshot else { return }
-        working = true; status = "Preparing local AI analysis…"
-        let services = services, sigma = deepSigma, radius = Int(protectRadius), includeBackground = deepBackground
-        operationTask = Task { [self] in
-            do {
-                let grounding = try await client().ground(originalPNG: services.images.pngData(original), residualPNG: snapshot.result.residual.map { try services.images.pngData($0) }, model: ollamaModel) { message in
-                    Task { @MainActor [weak self] in self?.status = message }
-                }
-                var strongOptions = options; strongOptions.radius = 48; strongOptions.passes = 3; strongOptions.lumaSigma = 7.5; strongOptions.chromaSigma = sigma; strongOptions.flattenBackground = includeBackground
-                let strong = try await services.coordinator.analyze(original, options: strongOptions)
-                try Task.checkCancellation()
-                let hybrid = try services.masks.composite(original: original, gentle: snapshot.result.cleaned, strong: strong.result.cleaned, grounding: grounding, protectRadius: radius, includeBackground: includeBackground)
-                self.snapshot = AnalysisSnapshot(result: ProcessingResult(cleaned: hybrid.cleaned, natural: snapshot.result.natural, residual: snapshot.result.residual), before: snapshot.before, after: services.analyzer.metrics(hybrid.cleaned))
-                maskOverlay = hybrid.overlay; working = false; mode = .cleaned; render()
-                status = String(format: "Local AI · %d masks · %d protected points · %.1f%% deep-cleaned", grounding.masks.count, grounding.protectPoints.count, hybrid.boostedPercent)
             } catch { finish(error) }
         }
     }

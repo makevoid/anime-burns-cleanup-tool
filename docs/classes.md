@@ -33,16 +33,6 @@
 | `VideoFileServicing` / `VideoFileService` | Metadata/index read, exact presentation-time seeks, streaming GPU cleanup and MP4 export |
 | `VideoSource` | URL/asset, sorted presentation timestamps, duration, dimensions and nominal FPS |
 
-## BurnOllama
-
-| Protocol / implementation | Role |
-| --- | --- |
-| `LocalGrounding` / `OllamaClient` | Local model availability checks, semantic segmentation, residual-point fallback, protective-point requests |
-| `GroundingDecoder` | Parses the reference multimodal JSON format and compressed column-major COCO RLE |
-| `Grounding`, `SegmentationMask`, `GroundingPoint` | Value objects used independently of the network client |
-| `MaskCompositing` / `MaskCompositor` | Edge-stopped masks, background/point region growth, protection halos, diagnostic overlay and gentle/deep blend |
-| `HybridResult` | Final image, mask overlay and affected percentage |
-
 ## BurnPlayback
 
 | Type | Role |
@@ -63,7 +53,7 @@
 | `InspectorView` | Main layout, toolbar, status, drag/drop and errors |
 | `ImageCanvas` | Fit/pixel zoom, sample coordinates, original/current comparison |
 | `VideoTransport` | Timestamp-indexed scrubber, frame steps and playback control |
-| `InspectorSidebar` | Inspection controls, cleanup parameters, metrics, optional AI and export |
+| `InspectorSidebar` | Inspection controls, cleanup parameters, metrics and export |
 | `BurnInspectorCLI` | Image, frame, video and demo commands for scripts and headless checks |
 
-The UI does not contain pixel-filter equations, HTTP parsing, container writing or shader code. A different front end can reuse the same library targets.
+The UI does not contain pixel-filter equations, container writing or shader code. A different front end can reuse the same library targets.

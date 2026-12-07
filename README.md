@@ -12,8 +12,7 @@ Requires macOS 14+, Xcode with its Swift toolchain selected, and a Metal-capable
 - One to three edge-preserving cleanup passes, dither, optional connected-background flattening.
 - Before/after split, pixel sampling, 100%/200% zoom, four evidence spots, PNG exports.
 - Exact video frame indexing and stepping, original playback, H.264 MP4 export with audio.
-- Optional local Ollama/Molmo semantic masks and protected facial/text details for the selected image/frame.
-- Separate core, processing, media, AI, GUI, and CLI targets with injectable protocol-based services.
+- Separate core, processing, media, playback, GUI, and CLI targets with injectable protocol-based services.
 
 See [usage and scripts](docs/usage.md), [architecture](docs/architecture.md), [class reference](docs/classes.md), [processing pipeline](docs/processing.md), and [validation](docs/validation.md).
 
@@ -25,4 +24,4 @@ See [usage and scripts](docs/usage.md), [architecture](docs/architecture.md), [c
 
 Demo results are written to ignored `artifacts/` folders; source media in `tmp/demo-sources` is preserved. The packaged app is `dist/Burn Inspector.app`.
 
-Algorithms and Molmo grounding format are adapted from the MIT-licensed reference by yzrkbys. See [third-party license](THIRD_PARTY_LICENSES.txt). The original checkout under `tmp/` is unchanged.
+Algorithms are adapted from the MIT-licensed reference by yzrkbys. See [third-party license](THIRD_PARTY_LICENSES.txt). The original checkout under `tmp/` is unchanged.

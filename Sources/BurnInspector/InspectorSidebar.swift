@@ -6,7 +6,6 @@ struct InspectorSidebar: View {
     @ObservedObject var model: InspectorViewModel
     @AppStorage("inspector.showAdvancedCleanup") private var showAdvanced = false
     @AppStorage("inspector.showSpots") private var showSpots = false
-    @AppStorage("inspector.showAI") private var showAI = false
 
     var body: some View {
         Form {
@@ -14,7 +13,6 @@ struct InspectorSidebar: View {
             cleanupSection
             if model.mode != .original && model.mode != .cleaned { inspectSection }
             evidenceSection
-            aiSection
             if model.video != nil { videoSection }
         }
         .formStyle(.grouped)
@@ -99,7 +97,6 @@ struct InspectorSidebar: View {
             default:
                 EmptyView()
             }
-            Toggle("Inspect cleaned result", isOn: $model.inspectCleaned)
         }
     }
 
@@ -122,27 +119,6 @@ struct InspectorSidebar: View {
                 LabeledContent("Evidence Spots") { Text("\(model.spots.count) of 4").foregroundStyle(.secondary) }
             }
         }
-    }
-
-    private var aiSection: some View {
-        Section {
-            DisclosureGroup(isExpanded: $showAI) {
-                Text("Uses a local Ollama model for this image or frame only. Video export uses standard cleanup.")
-                    .font(.caption).foregroundStyle(.secondary)
-                HStack {
-                    if model.maskOverlay != nil {
-                        Button("Reset") { model.process() }
-                        Button("Show Mask") { model.mode = .mask }
-                    }
-                    Spacer()
-                    SettingsLink { Text("Settings…") }
-                    Button("Deep Clean") { model.deepClean() }.buttonStyle(.borderedProminent).disabled(!model.canExport)
-                }
-            } label: {
-                Label("Local AI Deep Clean", systemImage: "wand.and.stars")
-            }
-        }
-        .disabled(model.working || model.playing)
     }
 
     private var videoSection: some View {

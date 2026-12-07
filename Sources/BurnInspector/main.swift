@@ -20,6 +20,7 @@ struct BurnInspectorApp: App {
                 CommandGroup(after: .pasteboard) { Button("Paste Image") { model.paste() }.keyboardShortcut("v") }
                 CommandGroup(before: .toolbar) {
                     Toggle("Compare with Original", isOn: $model.splitEnabled).keyboardShortcut("k")
+                        .disabled(!model.canCompare)
                     Divider()
                     Button("Zoom to Fit") { model.zoom = 0 }.keyboardShortcut("0")
                     Button("Actual Size") { model.zoom = 1 }.keyboardShortcut("1")

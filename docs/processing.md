@@ -36,17 +36,4 @@ The scrubber uses actual presentation timestamps rather than `frame / nominalFPS
 
 Export streams decoded BGRA buffers through the Metal processor, then submits cleaned buffers to the H.264 writer. It preserves presentation timestamps, duration, encoded dimensions and preferred orientation. The writer receives BT.709 color metadata. H.264 re-encoding is lossy; the default 35 Mbps minimizes added banding. The first AAC audio track is passed through; other supported audio is converted to stereo AAC at 192 kbps. Additional audio tracks, subtitles, chapters and auxiliary tracks are not copied.
 
-Video output is first completed at a unique sibling temporary directory. Cancellation or errors preserve the existing destination. Input and output cannot name the same source file. MP4 export uses standard cleanup parameters; per-frame AI masks are deliberately not reused for video export.
-
-## Optional local AI
-
-On explicit request, `OllamaClient` checks the local endpoint and installed model. The port follows the reference's version gate (0.40.20+) and JSON grounding contract; it does not install or download models.
-
-1. Request clothing/skin segmentation on the original PNG.
-2. If no masks are returned, request hotspot points on the residual image.
-3. Request protection points for eyes, mouths, cheek blush and text.
-4. Build a strong three-pass result (radius 48, luma sigma 7.5, configurable deep chroma sigma).
-5. Blend strong/gentle outputs through validated semantic masks, optional connected background, and edge-stopped hotspot growth.
-6. Carve smooth protection halos around facial/text points. Magenta in the overlay marks stronger cleanup; green marks protection.
-
-Mask dimensions must match the frame exactly. The RLE parser rejects truncated, oversized, negative or incomplete runs. Changing normal cleanup settings or seeking to another frame discards AI results. Model availability and output quality depend on the locally installed Ollama build.
+Video output is first completed at a unique sibling temporary directory. Cancellation or errors preserve the existing destination. Input and output cannot name the same source file. MP4 export uses the selected cleanup parameters for every frame.

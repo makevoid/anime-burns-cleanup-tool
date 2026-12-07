@@ -29,7 +29,6 @@ struct InspectorView: View {
         .toolbar { toolbar }
         .onChange(of: model.options) { _, _ in model.process() }
         .onChange(of: model.mode) { _, _ in model.render() }
-        .onChange(of: model.inspectCleaned) { _, _ in model.render() }
         .onChange(of: model.gain) { _, _ in model.render() }
         .onChange(of: model.period) { _, _ in model.render() }
         .onDrop(of: [.fileURL], isTargeted: $targeted) { providers in
@@ -64,7 +63,7 @@ struct InspectorView: View {
         }
         ToolbarItemGroup(placement: .primaryAction) {
             Toggle(isOn: $model.splitEnabled) { Label("Compare", systemImage: "rectangle.split.2x1") }
-                .help("Compare with the original").disabled(model.original == nil)
+                .help("Compare original (left) with cleaned (right)").disabled(!model.canCompare)
             Menu {
                 Picker("Zoom", selection: $model.zoom) {
                     Text("Zoom to Fit").tag(0.0)
@@ -98,10 +97,7 @@ struct ModePicker: View {
             Menu {
                 Picker("Diagnostic", selection: $model.mode) {
                     ForEach(Self.diagnostics) { Label($0.rawValue, systemImage: $0.symbol).tag($0) }
-                    if model.maskOverlay != nil { Label(InspectionMode.mask.rawValue, systemImage: InspectionMode.mask.symbol).tag(InspectionMode.mask) }
                 }.pickerStyle(.inline).labelsHidden()
-                Divider()
-                Toggle("Inspect Cleaned Result", isOn: $model.inspectCleaned)
             } label: {
                 Text(diagnosticTitle)
             }
@@ -109,11 +105,11 @@ struct ModePicker: View {
             .help("Choose the diagnostic used by Inspect")
             .opacity(isDiagnostic ? 1 : 0.55)
         }
-        .onChange(of: model.mode) { _, mode in if Self.diagnostics.contains(mode) || mode == .mask { lastDiagnostic = mode } }
+        .onChange(of: model.mode) { _, mode in if Self.diagnostics.contains(mode) { lastDiagnostic = mode } }
     }
 
     private var isDiagnostic: Bool { model.mode != .original && model.mode != .cleaned }
-    private var diagnosticTitle: String { (isDiagnostic ? model.mode : lastDiagnostic).rawValue + (model.inspectCleaned ? " (cleaned)" : "") }
+    private var diagnosticTitle: String { (isDiagnostic ? model.mode : lastDiagnostic).rawValue }
     private var slot: Binding<Slot> {
         Binding(get: {
             switch model.mode { case .original: .original; case .cleaned: .cleaned; default: .inspect }
@@ -121,7 +117,7 @@ struct ModePicker: View {
             switch value {
             case .original: model.mode = .original
             case .cleaned: model.mode = .cleaned
-            case .inspect: model.mode = lastDiagnostic == .mask && model.maskOverlay == nil ? .levels : lastDiagnostic
+            case .inspect: model.mode = lastDiagnostic
             }
         })
     }
@@ -168,7 +164,7 @@ struct ImageCanvas: View {
     @ObservedObject var model: InspectorViewModel
     var body: some View {
         GeometryReader { geometry in
-            if let image = model.displayCG, let original = model.originalCG {
+            if let image = model.mode == .original ? model.originalCG : model.displayCG, let original = model.comparisonCG {
                 let inset: CGFloat = model.zoom == 0 ? 24 : 0
                 let bottom: CGFloat = model.video == nil ? 0 : 72
                 let fit = min((geometry.size.width - inset * 2) / CGFloat(image.width), (geometry.size.height - inset * 2 - bottom) / CGFloat(image.height))
@@ -177,7 +173,7 @@ struct ImageCanvas: View {
                 ScrollView([.horizontal, .vertical]) {
                     ZStack(alignment: .topLeading) {
                         Image(decorative: image, scale: 1).resizable().interpolation(.none).frame(width: size.width, height: size.height)
-                        if model.splitEnabled {
+                        if model.showsComparison {
                             Image(decorative: original, scale: 1).resizable().interpolation(.none).frame(width: size.width, height: size.height)
                                 .mask(alignment: .leading) { Rectangle().frame(width: size.width * model.split) }
                         }
@@ -189,7 +185,7 @@ struct ImageCanvas: View {
                     .gesture(SpatialTapGesture().onEnded { value in
                         model.sample(x: min(image.width - 1, max(0, Int(value.location.x / scale))), y: min(image.height - 1, max(0, Int(value.location.y / scale))))
                     })
-                    .overlay { if model.splitEnabled { SplitHandle(split: $model.split, size: size, label: model.mode.rawValue) } }
+                    .overlay { if model.showsComparison { SplitHandle(split: $model.split, size: size, label: "Cleaned") } }
                     .shadow(color: .black.opacity(model.zoom == 0 ? 0.18 : 0), radius: 10, y: 3)
                     .padding(.bottom, bottom)
                     .frame(minWidth: geometry.size.width, minHeight: geometry.size.height)
@@ -305,7 +301,6 @@ extension InspectionMode {
         case .residual: "square.stack.3d.down.right"
         case .sine: "waveform"
         case .cleaned: "sparkles"
-        case .mask: "theatermask.and.paintbrush"
         }
     }
 }

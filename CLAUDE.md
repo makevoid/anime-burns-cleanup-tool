@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Burn Inspector: a native macOS (14+) SwiftUI/Metal app and CLI that inspects and removes subtle chromatic stripes / AI-generation "burn" from images and videos. It is a Swift port of the MIT-licensed JS/Electron reference checked out (read-only, gitignored) in `tmp/burn-inspector`; algorithms and the Molmo grounding format come from there. No third-party Swift packages, Node, Python or ffmpeg are used by the app.
+Burn Inspector: a native macOS (14+) SwiftUI/Metal app and CLI that inspects and removes subtle chromatic stripes / AI-generation "burn" from images and videos. It is a Swift port of the MIT-licensed JS/Electron reference checked out (read-only, gitignored) in `tmp/burn-inspector`; the processing algorithms come from there. No third-party Swift packages, Node, Python or ffmpeg are used by the app.
 
 ## Commands
 
@@ -36,15 +36,14 @@ SwiftPM package (`Package.swift`, Swift 6 tools, **Swift 5 language mode**). Tar
 - `BurnCore` — Foundation only. `PixelImage` (8-bit sRGB RGBA, straight alpha, top-left origin), `CleanupOptions`, metrics, `InspectionAnalyzer` (RGB levels, sine bands, patch sampling, stripe score), and the service protocols (`ImageProcessing`, `InspectionAnalyzing`, …).
 - `BurnProcessing` — `MetalImageProcessor` (kernel in `Resources/Bilateral.metal`, loaded from `Bundle.module` and compiled at runtime), `CPUImageProcessor` (deterministic reference), `BackgroundFlattener`. CPU and Metal must agree within 1 level — tests enforce this, so change the kernel and the CPU reference together.
 - `BurnMedia` — ImageIO decode/encode, evidence panels, `VideoFileService` (frame index from sample metadata using *output* PTS, AVAssetImageGenerator seek, H.264 export with AAC passthrough).
-- `BurnOllama` — loopback-only Ollama/Molmo client, COCO RLE decoding, mask compositing.
 - `BurnPlayback` — `NativeVideoPlayer` (`NSViewRepresentable` around `AVPlayerView`, explicitly links AVKit). Do **not** reintroduce SwiftUI's `VideoPlayer`: it caused a Play-button crash (`_AVKit_SwiftUI` superclass demangle failure).
-- `BurnInspector` (GUI executable) — `AppServices` (composition root in `ProcessingCoordinator.swift`) injects protocol existentials; `InspectorViewModel` is `@MainActor` and owns all document/task state; `ProcessingCoordinator` is an actor serializing preview processing; views are `InspectorView` (canvas, toolbar, floating video transport, status bar), `InspectorSidebar` (trailing `.inspector` Form; secondary options in collapsible groups) and `SettingsView` (⌘, — export bitrate and Ollama config, persisted to UserDefaults by the view model). UI direction: minimal, native macOS; keep minor options behind disclosures, menus or Settings rather than always visible.
+- `BurnInspector` (GUI executable) — `AppServices` (composition root in `ProcessingCoordinator.swift`) injects protocol existentials; `InspectorViewModel` is `@MainActor` and owns all document/task state; `ProcessingCoordinator` is an actor serializing preview processing; views are `InspectorView` (canvas, toolbar, floating video transport, status bar), `InspectorSidebar` (trailing `.inspector` Form; secondary options in collapsible groups) and `SettingsView` (⌘, — export bitrate, persisted to UserDefaults by the view model). UI direction: minimal, native macOS; keep minor options behind disclosures, menus or Settings rather than always visible.
 - `BurnInspectorCLI` (`burn-inspector` executable) — Core + Processing + Media only. Requires Metal unless `--cpu`.
 
 Key invariants:
 - Option changes debounce 120 ms; request IDs + cancellation stop stale results from replacing a newer document/frame.
 - Processors are synchronous; cancellation is checked between GPU passes / per CPU row.
 - Outputs are written atomically (video via a unique sibling temp dir, then move). Writing to the source path is rejected.
-- AI masks apply only to the current image/frame and are discarded when options or the frame change; video export never uses them. No network activity except explicit loopback Ollama calls.
+- Processing runs entirely locally, with no network clients or model services.
 
 Further detail: `docs/architecture.md`, `docs/classes.md`, `docs/processing.md` (pipeline equations and defaults), `docs/usage.md`, `docs/validation.md` (test coverage, benchmarks, known limits).

@@ -18,12 +18,12 @@ Use Xcode's selected Swift toolchain (`xcode-select -p`). The package requires S
 
 ## Inspector workflow
 
-The window is a canvas with a trailing inspector (toggle with the toolbar button or ⌃⌘I). Rarely changed options are folded away: **Fine-Tune**, **Evidence Spots** and **Local AI Deep Clean** are collapsible in the inspector, and export quality and Ollama configuration live in **Settings** (⌘,).
+The window is a canvas with a trailing inspector (toggle with the toolbar button or ⌃⌘I). Rarely changed options are folded away: **Fine-Tune** and **Evidence Spots** are collapsible in the inspector, and export quality lives in **Settings** (⌘,).
 
 1. Use the **+** toolbar button, ⌘O, drag a media file into the window, paste an image with ⌘V, or open a file with the app from Finder.
-2. The image opens in **Cleaned** with a before/after divider; drag the handle on the image to compare. Toggle comparison with the toolbar button or ⌘K.
+2. The image opens in **Cleaned** with a before/after divider; drag the handle on the image to compare. Toggle comparison with the toolbar button or ⌘K. **Original** shows only the original image, with no divider.
 3. Choose **Strength** (Light / Medium / Strong = one to three passes). Expand **Fine-Tune** for radius, chroma σ, luma σ, dither, and background flattening.
-4. Choose **Inspect** for diagnostics; the menu beside it switches between **RGB levels**, **Color boost**, **Residual map** and **Sine bands**, and can inspect the cleaned result. Only the controls for the active diagnostic are shown. In RGB levels, click a flat region to set the reference color.
+4. Choose **Inspect** for diagnostics; the menu beside it switches between **RGB levels**, **Color boost**, **Residual map** and **Sine bands**. Comparison shows the original on the left and the cleaned result on the right, both with the selected diagnostic and identical settings. With comparison off, only the cleaned diagnostic is shown. Only the controls for the active diagnostic are shown. In RGB levels, click a flat region to set the shared reference color.
 5. Zoom from the toolbar or View menu: Fit ⌘0, 100% ⌘1, 200% ⌘2.
 6. Add up to four evidence spots. The toolbar **Export** menu (or ⌘S for the cleaned image) saves the cleaned PNG, current view, or a four-column evidence PNG. A report uses the selected point if none were saved.
 
@@ -35,11 +35,7 @@ Open an MP4/MOV using a codec supported by AVFoundation. A floating transport ba
 
 **Export Cleaned Video…** in the inspector (or ⇧⌘E) processes the complete video with the current standard cleanup settings. Choose 20, 35 or 50 Mbps in Settings › Export. Progress and cancellation are shown in the status bar. Audio is retained as described in [processing](processing.md). The current frame can also be saved as PNG or an evidence panel.
 
-WebM/MKV/AVI and codecs outside AVFoundation support are not normalized automatically. Convert them to a supported MP4/MOV with your preferred converter first. H.264 export currently requires even dimensions. Optional AI deep cleanup applies to the current frame only.
-
-## Local AI
-
-Set the Ollama URL, Molmo model name and deep-clean strength/protection in Settings › Local AI, and use **Check Connection** there. The endpoint must be loopback (default `http://127.0.0.1:11434`). In the inspector, expand **Local AI Deep Clean** and press **Deep Clean** to run segmentation/protection on the selected image or frame. **Show Mask** displays the affected regions; **Reset** returns to standard cleanup. No model is installed automatically.
+WebM/MKV/AVI and codecs outside AVFoundation support are not normalized automatically. Convert them to a supported MP4/MOV with your preferred converter first. H.264 export currently requires even dimensions.
 
 ## Command-line scripts
 
