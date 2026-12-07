@@ -9,8 +9,8 @@ This is an SDR inspection tool. HDR/high-bit-depth/wide-gamut input is reduced t
 ## Inspection
 
 1. Clicking the image selects a patch median. Samples must be within 18 levels of the center in every channel; the default patch is 25×25 pixels.
-2. RGB levels apply `(channel − reference) × gain + 128`. No spatial filter is applied. Both sides of an evidence row use the same original reference and gain.
-3. Natural-color and residual maps compare a small 3×3 Gaussian estimate against the bilateral base. They are visual diagnostics, not unmodified evidence.
+2. RGB levels apply `(channel − reference) × gain + 128`. No spatial filter is applied. Both sides of the inspection comparison use the same original reference and gain.
+3. Natural-color and residual maps compare a small 3×3 Gaussian estimate against the bilateral base. They amplify subtle color variation for visual inspection.
 4. Sine bands transform luma with a configurable sinusoidal period to reveal contour steps.
 5. Re-inspection runs the chosen diagnostic on the cleaned pixels. The original remains available for the split view.
 

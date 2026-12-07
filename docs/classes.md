@@ -8,7 +8,6 @@
 | `CleanupOptions` | Radius, sampling stride, sigma values, boosts, passes, dither and background settings; validates bounds |
 | `ProcessingResult` | Cleaned image and optional first-pass diagnostic maps |
 | `BurnMetrics` | Chroma deviation, horizontal stripe score, and number of usable tiles |
-| `InspectionSpot` | Named evidence ROI center, fixed sampled RGB and gain |
 | `ImageProcessing` | Engine name plus cancellable `process(_:options:buildMaps:)` boundary |
 | `InspectionAnalyzing` / `InspectionAnalyzer` | Patch median, zero-filter levels, sine bands, metrics |
 | `ColorMath` | Shared YCbCr conversion and clamped byte quantization |
@@ -29,7 +28,6 @@
 | --- | --- |
 | `ImageFileServicing` / `ImageFileService` | ImageIO orientation-aware import, sRGB conversion, PNG encode and atomic save |
 | `PixelImage` CoreGraphics extension | Straight-alpha/CGImage bridge and display images |
-| `EvidenceExporting` / `EvidenceExporter` | CoreGraphics/CoreText four-column comparison report with fixed references |
 | `VideoFileServicing` / `VideoFileService` | Metadata/index read, exact presentation-time seeks, streaming GPU cleanup and MP4 export |
 | `VideoSource` | URL/asset, sorted presentation timestamps, duration, dimensions and nominal FPS |
 

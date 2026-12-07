@@ -50,12 +50,10 @@ struct AppServices {
     let analyzer: any InspectionAnalyzing
     let images: any ImageFileServicing
     let videos: any VideoFileServicing
-    let evidence: any EvidenceExporting
     let coordinator: ProcessingCoordinator
     init(processor: any ImageProcessing = ProcessorFactory.makeDefault(), analyzer: any InspectionAnalyzing = InspectionAnalyzer(),
-         images: any ImageFileServicing = ImageFileService(), videos: any VideoFileServicing = VideoFileService(),
-         evidence: any EvidenceExporting = EvidenceExporter()) {
-        self.processor = processor; self.analyzer = analyzer; self.images = images; self.videos = videos; self.evidence = evidence
+         images: any ImageFileServicing = ImageFileService(), videos: any VideoFileServicing = VideoFileService()) {
+        self.processor = processor; self.analyzer = analyzer; self.images = images; self.videos = videos
         coordinator = ProcessingCoordinator(processor: processor, analyzer: analyzer)
     }
 }

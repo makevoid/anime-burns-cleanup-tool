@@ -17,12 +17,14 @@ final class InspectorViewModel: ObservableObject {
     @Published var period: Float = 10
     @Published var reference = SIMD3<Float>(239, 189, 166)
     @Published var probe = CGPoint.zero
-    @Published var spots = [InspectionSpot]()
     @Published private(set) var original: PixelImage?
     @Published private(set) var originalCG: CGImage?
     @Published private(set) var displayCG: CGImage?
     @Published private(set) var comparisonCG: CGImage?
     @Published private(set) var snapshot: AnalysisSnapshot?
+    /// Last completed result for the current document, kept while a newer one is computed so the sidebar
+    /// metrics stay in place (dimmed) instead of collapsing. Display only: use `snapshot` for render/export.
+    @Published private(set) var lastSnapshot: AnalysisSnapshot?
     @Published private(set) var video: VideoSource?
     @Published private(set) var fileURL: URL?
     @Published private(set) var frameIndex = 0
@@ -67,7 +69,7 @@ final class InspectorViewModel: ObservableObject {
                 }
                 let loaded = try await withTaskCancellationHandler { try await loader.value } onCancel: { loader.cancel() }
                 try Task.checkCancellation()
-                fileURL = url; video = loaded.1; frameIndex = 0; spots = []
+                fileURL = url; video = loaded.1; frameIndex = 0; lastSnapshot = nil
                 player.replaceCurrentItem(with: loaded.1 == nil ? nil : AVPlayerItem(url: url))
                 install(loaded.0); working = false; process()
             } catch { finish(error) }
@@ -77,7 +79,7 @@ final class InspectorViewModel: ObservableObject {
         guard !working, let data = NSPasteboard.general.data(forType: .tiff), let bitmap = NSBitmapImageRep(data: data), let cg = bitmap.cgImage else { return }
         do {
             cancelPreview(); player.pause(); playing = false; player.replaceCurrentItem(with: nil)
-            fileURL = nil; video = nil; frameIndex = 0; spots = []; install(try PixelImage(cgImage: cg)); process()
+            fileURL = nil; video = nil; frameIndex = 0; lastSnapshot = nil; install(try PixelImage(cgImage: cg)); process()
         } catch { self.error = error.localizedDescription }
     }
     private func install(_ image: PixelImage) {
@@ -101,7 +103,7 @@ final class InspectorViewModel: ObservableObject {
                 let start = Date()
                 let result = try await coordinator.analyze(original, options: options)
                 guard revision == ticket, !Task.isCancelled else { return }
-                snapshot = result; processing = false
+                snapshot = result; lastSnapshot = result; processing = false
                 status = String(format: "%@ · %.0f ms · %d × %d", engineName, Date().timeIntervalSince(start) * 1000, original.width, original.height)
                 render()
             } catch {
@@ -127,10 +129,6 @@ final class InspectorViewModel: ObservableObject {
     func sample(x: Int, y: Int) {
         guard let original else { return }
         probe = CGPoint(x: x, y: y); reference = services.analyzer.reference(in: original, x: x, y: y, halfBox: 12); render()
-    }
-    func addSpot() {
-        guard original != nil, spots.count < 4 else { return }
-        spots.append(InspectionSpot(name: "Spot \(spots.count + 1)", x: Int(probe.x), y: Int(probe.y), reference: reference, gain: gain))
     }
     func seek(_ index: Int) {
         guard let video, !working else { return }
@@ -166,12 +164,7 @@ final class InspectorViewModel: ObservableObject {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         if let fileURL, url.standardizedFileURL.resolvingSymlinksInPath() == fileURL.standardizedFileURL.resolvingSymlinksInPath() { error = "Choose a different file to preserve the original."; return }
         do {
-            let pixels: PixelImage
-            if kind == "evidence" {
-                let chosen = spots.isEmpty ? [InspectionSpot(name: "Selected region", x: Int(probe.x), y: Int(probe.y), reference: reference, gain: gain)] : spots
-                let title = "\(fileURL?.lastPathComponent ?? "Pasted image")\(video == nil ? "" : " · Frame \(frameIndex)")"
-                pixels = try services.evidence.panel(original: original, cleaned: snapshot.result.cleaned, spots: chosen, title: title)
-            } else { pixels = kind == "cleaned" ? snapshot.result.cleaned : (displayPixels ?? original) }
+            let pixels = kind == "cleaned" ? snapshot.result.cleaned : (displayPixels ?? original)
             try services.images.writePNG(pixels, to: url); status = "Saved \(url.lastPathComponent)"
         } catch { self.error = error.localizedDescription }
     }

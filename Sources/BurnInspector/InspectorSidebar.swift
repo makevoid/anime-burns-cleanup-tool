@@ -5,14 +5,12 @@ import BurnCore
 struct InspectorSidebar: View {
     @ObservedObject var model: InspectorViewModel
     @AppStorage("inspector.showAdvancedCleanup") private var showAdvanced = false
-    @AppStorage("inspector.showSpots") private var showSpots = false
 
     var body: some View {
         Form {
-            if let snapshot = model.snapshot { resultSection(snapshot) }
+            if let shown = model.snapshot ?? model.lastSnapshot { resultSection(shown, stale: model.snapshot == nil) }
             cleanupSection
             if model.mode != .original && model.mode != .cleaned { inspectSection }
-            evidenceSection
             if model.video != nil { videoSection }
         }
         .formStyle(.grouped)
@@ -22,28 +20,35 @@ struct InspectorSidebar: View {
 
     // MARK: Sections
 
-    private func resultSection(_ snapshot: AnalysisSnapshot) -> some View {
+    /// While a newer result is computed the previous one stays laid out (dimmed, with a spinner) so the
+    /// sidebar keeps its height instead of jumping as options change.
+    private func resultSection(_ snapshot: AnalysisSnapshot, stale: Bool) -> some View {
         Section {
-            let before = snapshot.before.stripeScore, after = snapshot.after.stripeScore
-            let informative = snapshot.before.sampledTiles > 0 && before > 0
-            if informative {
-                HStack(alignment: .center) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text("\(Int(((1 - after / before) * 100).rounded()))%")
-                            .font(.system(size: 28, weight: .semibold, design: .rounded)).monospacedDigit()
-                        Text("fewer stripes").font(.caption).foregroundStyle(.secondary)
+            Group {
+                let before = snapshot.before.stripeScore, after = snapshot.after.stripeScore
+                let informative = snapshot.before.sampledTiles > 0 && before > 0
+                if informative {
+                    HStack(alignment: .center) {
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text("\(Int(((1 - after / before) * 100).rounded()))%")
+                                .font(.system(size: 28, weight: .semibold, design: .rounded)).monospacedDigit()
+                            Text("fewer stripes").font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        VStack(alignment: .trailing, spacing: 3) {
+                            metric("Stripes", before, after)
+                            metric("Chroma σ", snapshot.before.chromaStandardDeviation, snapshot.after.chromaStandardDeviation)
+                        }
                     }
-                    Spacer()
-                    VStack(alignment: .trailing, spacing: 3) {
-                        metric("Stripes", before, after)
-                        metric("Chroma σ", snapshot.before.chromaStandardDeviation, snapshot.after.chromaStandardDeviation)
-                    }
+                    .help("Measured in flat 24×24 tiles. Content changes can affect tile selection.")
+                } else {
+                    Label("No flat areas to measure", systemImage: "chart.bar.xaxis").foregroundStyle(.secondary)
+                        .help("No opaque flat 24×24 tiles were found, so stripe scores are not informative.")
                 }
-                .help("Measured in flat 24×24 tiles. Content changes can affect tile selection.")
-            } else {
-                Label("No flat areas to measure", systemImage: "chart.bar.xaxis").foregroundStyle(.secondary)
-                    .help("No opaque flat 24×24 tiles were found, so stripe scores are not informative.")
             }
+            .opacity(stale ? 0.25 : 1)
+            .overlay { if stale && model.processing { ProgressView().controlSize(.small) } }
+            .animation(.easeOut(duration: 0.15), value: stale)
         }
     }
 
@@ -96,27 +101,6 @@ struct InspectorSidebar: View {
                 slider("Period", value: $model.period, range: 2...32, step: 1, format: "%.0f")
             default:
                 EmptyView()
-            }
-        }
-    }
-
-    private var evidenceSection: some View {
-        Section {
-            DisclosureGroup(isExpanded: $showSpots) {
-                ForEach(model.spots) { spot in
-                    HStack {
-                        Button(spot.name) { model.sample(x: spot.x, y: spot.y) }.buttonStyle(.plain)
-                        Spacer()
-                        Text("\(spot.x), \(spot.y)").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-                        Button { model.spots.removeAll { $0.id == spot.id } } label: { Image(systemName: "minus.circle.fill") }
-                            .buttonStyle(.borderless).foregroundStyle(.secondary).accessibilityLabel("Remove \(spot.name)")
-                    }
-                }
-                Button { model.addSpot() } label: { Label("Add Selected Point", systemImage: "plus") }
-                    .buttonStyle(.borderless)
-                    .disabled(model.original == nil || model.spots.count >= 4)
-            } label: {
-                LabeledContent("Evidence Spots") { Text("\(model.spots.count) of 4").foregroundStyle(.secondary) }
             }
         }
     }

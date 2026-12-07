@@ -17,7 +17,7 @@ struct BurnInspectorCLI {
             burn-inspector video INPUT.mp4 OUTPUT.mp4 [--passes N] [--radius N] [--bitrate N]
             burn-inspector demo INPUT.mp4 OUTPUT_DIRECTORY [--export-video]
             Metal is required by default; --cpu explicitly selects the reference processor.
-            demo extracts three frames, saves original/cleaned/evidence PNGs and JSON timings.
+            demo extracts three frames, saves original/cleaned PNGs and JSON timings.
             """); return
         }
         func number(_ key: String, default fallback: Int) throws -> Int {
@@ -57,15 +57,10 @@ struct BurnInspectorCLI {
             let start = Date()
             for _ in 0..<5 { _ = try processor.process(image, options: options, buildMaps: false) }
             let elapsed = Date().timeIntervalSince(start) / 5
-            let result = try processor.process(image, options: options, buildMaps: true)
+            let result = try processor.process(image, options: options, buildMaps: false)
             let before = analyzer.metrics(image), after = analyzer.metrics(result.cleaned)
             try images.writePNG(image, to: output.appendingPathComponent("frame-\(index)-original.png"))
             try images.writePNG(result.cleaned, to: output.appendingPathComponent("frame-\(index)-cleaned.png"))
-            let spots = [(image.width / 3, image.height / 3), (image.width * 2 / 3, image.height / 2)].enumerated().map { i, p in
-                InspectionSpot(name: "Region \(i + 1)", x: p.0, y: p.1, reference: analyzer.reference(in: image, x: p.0, y: p.1), gain: 15)
-            }
-            let panel = try EvidenceExporter().panel(original: image, cleaned: result.cleaned, spots: spots, title: "\(input.lastPathComponent) · Frame \(index)")
-            try images.writePNG(panel, to: output.appendingPathComponent("frame-\(index)-evidence.png"))
             let item: [String: Any] = ["frame": index, "time": source.frameTimes[index].seconds, "gpuCleanupMilliseconds": elapsed * 1000, "stripeBefore": before.stripeScore, "stripeAfter": after.stripeScore, "chromaBefore": before.chromaStandardDeviation, "chromaAfter": after.chromaStandardDeviation, "sampledTilesBefore": before.sampledTiles, "sampledTilesAfter": after.sampledTiles]
             samples.append(item); print(String(format: "Frame %d: %.1f ms · stripe %.3f → %.3f", index, elapsed * 1000, before.stripeScore, after.stripeScore))
         }

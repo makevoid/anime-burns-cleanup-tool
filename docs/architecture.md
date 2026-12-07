@@ -14,7 +14,7 @@ flowchart TD
     Media --> Core[BurnCore]
     Processing --> Core
     Processing --> Metal[Metal compute kernel]
-    Media --> Apple[AVFoundation / ImageIO / CoreText]
+    Media --> Apple[AVFoundation / ImageIO]
 ```
 
 ## Module boundaries
@@ -23,13 +23,13 @@ flowchart TD
 | --- | --- | --- |
 | `BurnCore` | RGBA value types, options, metrics, sampling and diagnostics, processing protocol | Foundation only |
 | `BurnProcessing` | Metal implementation, deterministic CPU reference, background flattening | BurnCore, Metal |
-| `BurnMedia` | Image decode/encode, evidence panels, video index/seek/export | BurnCore, AVFoundation, ImageIO, CoreText |
+| `BurnMedia` | Image decode/encode, video index/seek/export | BurnCore, AVFoundation, ImageIO |
 | `BurnPlayback` | Native SwiftUI/AppKit playback surface with explicit AVKit linkage | SwiftUI, AVKit |
 | `BurnInspector` | Application composition, asynchronous state, SwiftUI views, file panels | Service modules |
 | `BurnInspectorCLI` | Scriptable cleanup and reproducible benchmarks | Core, processing, media |
 | `BurnInspectorTests` | Algorithm, file, GPU and video integration checks | Service modules |
 
-`AppServices` is the composition root. It chooses implementations once and injects protocol existentials. `ImageProcessing`, `InspectionAnalyzing`, `ImageFileServicing`, `VideoFileServicing`, and `EvidenceExporting` provide replacement boundaries. Service classes are final; behavior is composed rather than inherited. `PixelImage`, options, metrics and results are value types.
+`AppServices` is the composition root. It chooses implementations once and injects protocol existentials. `ImageProcessing`, `InspectionAnalyzing`, `ImageFileServicing`, and `VideoFileServicing` provide replacement boundaries. Service classes are final; behavior is composed rather than inherited. `PixelImage`, options, metrics and results are value types.
 
 ## Concurrency and state
 

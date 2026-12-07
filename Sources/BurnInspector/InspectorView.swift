@@ -58,12 +58,20 @@ struct InspectorView: View {
             Button { model.openPanel() } label: { Label("Open", systemImage: "plus") }
                 .help("Open an image or video (⌘O)").disabled(model.working)
         }
-        ToolbarItemGroup(placement: .principal) {
-            ModePicker(model: model).disabled(model.original == nil || model.playing)
+        ToolbarItem(placement: .principal) {
+            HStack(spacing: 10) {
+                ModePicker(model: model).disabled(model.original == nil || model.playing)
+                Toggle(isOn: $model.splitEnabled) { Label("Compare", systemImage: "rectangle.split.2x1") }
+                    .toggleStyle(.button).labelStyle(.iconOnly)
+                    .help("Compare original (left) with cleaned (right)").disabled(!model.canCompare)
+            }
+            .padding(.horizontal, 16)
+        }
+        // Push zoom / export / inspector to the trailing edge instead of hugging the centred group.
+        if #available(macOS 26, *) {
+            ToolbarSpacer(.flexible, placement: .primaryAction)
         }
         ToolbarItemGroup(placement: .primaryAction) {
-            Toggle(isOn: $model.splitEnabled) { Label("Compare", systemImage: "rectangle.split.2x1") }
-                .help("Compare original (left) with cleaned (right)").disabled(!model.canCompare)
             Menu {
                 Picker("Zoom", selection: $model.zoom) {
                     Text("Zoom to Fit").tag(0.0)
@@ -129,7 +137,6 @@ struct ExportMenu: View {
         Menu {
             Button("Save Cleaned Image…") { model.exportPNG(kind: "cleaned") }
             Button("Save Current View…") { model.exportPNG(kind: "inspection") }
-            Button("Save Evidence Panel…") { model.exportPNG(kind: "evidence") }
             if model.video != nil {
                 Divider()
                 Button("Export Cleaned Video…") { model.exportVideo() }

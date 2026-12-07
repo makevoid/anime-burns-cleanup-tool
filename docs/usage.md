@@ -18,14 +18,14 @@ Use Xcode's selected Swift toolchain (`xcode-select -p`). The package requires S
 
 ## Inspector workflow
 
-The window is a canvas with a trailing inspector (toggle with the toolbar button or ⌃⌘I). Rarely changed options are folded away: **Fine-Tune** and **Evidence Spots** are collapsible in the inspector, and export quality lives in **Settings** (⌘,).
+The window is a canvas with a trailing inspector (toggle with the toolbar button or ⌃⌘I). Rarely changed cleanup options are folded into **Fine-Tune** in the inspector, and export quality lives in **Settings** (⌘,).
 
 1. Use the **+** toolbar button, ⌘O, drag a media file into the window, paste an image with ⌘V, or open a file with the app from Finder.
 2. The image opens in **Cleaned** with a before/after divider; drag the handle on the image to compare. Toggle comparison with the toolbar button or ⌘K. **Original** shows only the original image, with no divider.
 3. Choose **Strength** (Light / Medium / Strong = one to three passes). Expand **Fine-Tune** for radius, chroma σ, luma σ, dither, and background flattening.
 4. Choose **Inspect** for diagnostics; the menu beside it switches between **RGB levels**, **Color boost**, **Residual map** and **Sine bands**. Comparison shows the original on the left and the cleaned result on the right, both with the selected diagnostic and identical settings. With comparison off, only the cleaned diagnostic is shown. Only the controls for the active diagnostic are shown. In RGB levels, click a flat region to set the shared reference color.
 5. Zoom from the toolbar or View menu: Fit ⌘0, 100% ⌘1, 200% ⌘2.
-6. Add up to four evidence spots. The toolbar **Export** menu (or ⌘S for the cleaned image) saves the cleaned PNG, current view, or a four-column evidence PNG. A report uses the selected point if none were saved.
+6. The toolbar **Export** menu saves the cleaned PNG (⌘S) or the current inspection view.
 
 Image codecs depend on the macOS ImageIO decoder (PNG/JPEG/WebP and supported native formats). PNG preserves subtle source variation better than JPEG. Very large inputs are limited to 80 megapixels and may still exceed available GPU/system memory.
 
@@ -33,7 +33,7 @@ Image codecs depend on the macOS ImageIO decoder (PNG/JPEG/WebP and supported na
 
 Open an MP4/MOV using a codec supported by AVFoundation. A floating transport bar shows play/pause, single-frame steps and an exact-frame scrubber driven by the real frame index. ← / → step one frame, ⇧← / ⇧→ step ten, Space plays the original; pausing inspects the nearest frame.
 
-**Export Cleaned Video…** in the inspector (or ⇧⌘E) processes the complete video with the current standard cleanup settings. Choose 20, 35 or 50 Mbps in Settings › Export. Progress and cancellation are shown in the status bar. Audio is retained as described in [processing](processing.md). The current frame can also be saved as PNG or an evidence panel.
+**Export Cleaned Video…** in the inspector (or ⇧⌘E) processes the complete video with the current standard cleanup settings. Choose 20, 35 or 50 Mbps in Settings › Export. Progress and cancellation are shown in the status bar. Audio is retained as described in [processing](processing.md). The current frame can also be saved as PNG.
 
 WebM/MKV/AVI and codecs outside AVFoundation support are not normalized automatically. Convert them to a supported MP4/MOV with your preferred converter first. H.264 export currently requires even dimensions.
 
@@ -45,7 +45,7 @@ WebM/MKV/AVI and codecs outside AVFoundation support are not normalized automati
 | `scripts/build.sh` | Build CLI/GUI, package resources and sign local `.app` (`APP_DIR=…` overrides the destination) |
 | `scripts/test.sh` | Release-mode unit and native media integration tests; requires Metal for GPU tests |
 | `scripts/cli.sh` | Build and invoke the headless CLI with supplied arguments |
-| `scripts/validate-demos.sh` | Process three frames from each `tmp/demo-sources/*.mp4`, save PNG evidence and JSON timings |
+| `scripts/validate-demos.sh` | Process three frames from each `tmp/demo-sources/*.mp4`, save original/cleaned PNGs and JSON timings |
 | `scripts/validate-demos.sh --export-video` | Also process each entire demo video and report end-to-end FPS |
 | `scripts/verify-video.sh INPUT OUTPUT` | Optional ffmpeg/ffprobe decode, metadata and AAC-packet verification |
 
@@ -68,4 +68,4 @@ WebM/MKV/AVI and codecs outside AVFoundation support are not normalized automati
 
 CLI defaults: Metal required, one pass, radius 32, stride 4, luma/chroma sigma 5.5, dither enabled, background flattening off. CLI destinations are explicitly supplied and may replace existing output files; source-path overwrite is rejected. Invalid numeric options return a nonzero exit code. Run without arguments for the command synopsis.
 
-`artifacts/<demo-name>/` contains extracted originals, cleaned frames, evidence PNGs, `report.json`, and optional `cleaned.mp4`. Source inputs are never deleted. Artifacts, builds and temporary reference files are gitignored.
+`artifacts/<demo-name>/` contains extracted originals, cleaned frames, `report.json`, and optional `cleaned.mp4`. Source inputs are never deleted. Artifacts, builds and temporary reference files are gitignored.

@@ -67,7 +67,7 @@ final class ProcessingTests: XCTestCase {
         XCTAssertEqual(result.rgb(at: 20 * 40 + 12), result.rgb(at: 20 * 40 + 4))
         XCTAssertEqual(result.rgb(at: 20 * 40 + 25), SIMD3(35, 36, 48))
     }
-    func testImageRoundTripAndEvidence() throws {
+    func testImageRoundTrip() throws {
         let image = try striped(), service = ImageFileService()
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -75,11 +75,6 @@ final class ProcessingTests: XCTestCase {
         let url = directory.appendingPathComponent("roundtrip.png")
         try service.writePNG(image, to: url)
         XCTAssertEqual(try service.read(url), image, "ImageIO must preserve pixel orientation and 8-bit sRGB values")
-        let spot = InspectionSpot(name: "Test", x: 40, y: 40, reference: SIMD3(239, 189, 166), gain: 15)
-        let panel = try EvidenceExporter().panel(original: image, cleaned: image, spots: [spot], title: "Test")
-        XCTAssertEqual(panel.width, 96 * 4 + 16 * 5)
-        XCTAssertEqual(panel.height, 64 + 96 + 32 + 16 + 16)
-        XCTAssertFalse(try service.pngData(panel).isEmpty)
     }
     func testInvalidOptionsAndCancellation() async throws {
         var invalid = CleanupOptions(); invalid.stride = 0

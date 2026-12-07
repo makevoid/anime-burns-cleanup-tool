@@ -14,7 +14,7 @@ Eight tests cover:
 - Multi-pass cleanup, deterministic dither, alpha preservation and a 1×1 image with a larger filter radius.
 - Fixed-reference RGB stretch, sine alpha, clamped patch sampling and metrics with no valid tiles.
 - Connected-background flattening without changing the interior subject.
-- Lossless opaque PNG round trip, orientation of pixel rows, and evidence panel dimensions/encoding.
+- Lossless opaque PNG round trip and orientation of pixel rows.
 - Invalid parameters and cooperative cancellation.
 - A native H.264 variable-frame-rate fixture with a 90-degree display transform: exact frame count and timestamps, dimensions, duration, seek, export, atomic replacement, source-overwrite rejection, and cancellation after an encoded frame.
 
@@ -35,11 +35,11 @@ Default settings: one pass, radius 32, stride 4, luma/chroma sigma 5.5, dither o
 | `invention_of_the_century.mp4` | 1920×1080 | 480 / 20.0 s | 17.6–19.8 ms | 12.12 s | 39.6 fps / 1.65× real time |
 | `too_salty.mp4` | 1280×720 | 1764 / 73.5 s | 8.6–9.2 ms | 20.62 s | 85.5 fps / 3.56× real time |
 
-GPU-only measurements warm up the processor, then average five full cleanup calls (including buffer transfer/allocation and synchronization). End-to-end export includes video decode, cleanup, encode, audio copy and MP4 finalization. PNG evidence generation is excluded from the export timing. Other applications were running; no benchmark isolation is claimed.
+GPU-only measurements warm up the processor, then average five full cleanup calls (including buffer transfer/allocation and synchronization). End-to-end export includes video decode, cleanup, encode, audio copy and MP4 finalization. PNG report generation in the historical benchmark is excluded from the export timing. Other applications were running; no benchmark isolation is claimed.
 
 Frame 240 of the 1080p clip showed stripe score **0.502 → 0.208**; frame 478 showed **0.724 → 0.227**. Frame 882 of the 720p clip showed **0.908 → 0.511**. The first frames and the last sampled frame of `too_salty` are flat/black, so their zero scores do not demonstrate cleanup. Flat-tile populations change after smoothing, so these image statistics are diagnostic rather than a perceptual-quality guarantee.
 
-Extracted originals, cleaned frames, four-column evidence, complete cleaned MP4s, and machine-readable `report.json` files are under `artifacts/<video-name>/`. A 1080p evidence panel was visually inspected; it showed reduced color variation inside broad painted regions while preserving the visible outlines and structures.
+Extracted originals, cleaned frames, complete cleaned MP4s, and machine-readable `report.json` files are under `artifacts/<video-name>/`. Historical comparison PNGs remain in the artifact folders, but the app no longer generates those reports. Visual inspection of a 1080p comparison showed reduced color variation inside broad painted regions while preserving the visible outlines and structures.
 
 ## Independent container and audio verification
 

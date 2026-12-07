@@ -10,7 +10,7 @@ Requires macOS 14+, Xcode with its Swift toolchain selected, and a Metal-capable
 
 - RGB levels, natural-color enhancement, residual maps, sine-band inspection, and cleaned output.
 - One to three edge-preserving cleanup passes, dither, optional connected-background flattening.
-- Before/after split, pixel sampling, 100%/200% zoom, four evidence spots, PNG exports.
+- Before/after split, pixel sampling, 100%/200% zoom, PNG exports.
 - Exact video frame indexing and stepping, original playback, H.264 MP4 export with audio.
 - Separate core, processing, media, playback, GUI, and CLI targets with injectable protocol-based services.
 

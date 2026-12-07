@@ -77,18 +77,6 @@ public protocol ImageProcessing: Sendable {
     func process(_ image: PixelImage, options: CleanupOptions, buildMaps: Bool) throws -> ProcessingResult
 }
 
-public struct InspectionSpot: Identifiable, Sendable {
-    public let id: UUID
-    public var name: String
-    public var x: Int
-    public var y: Int
-    public var reference: SIMD3<Float>
-    public var gain: Float
-    public init(name: String, x: Int, y: Int, reference: SIMD3<Float>, gain: Float) {
-        id = UUID(); self.name = name; self.x = x; self.y = y; self.reference = reference; self.gain = gain
-    }
-}
-
 public enum ColorMath {
     public static func byte(_ value: Float) -> UInt8 { UInt8(max(0, min(255, value.rounded(.toNearestOrEven)))) }
     public static func ycc(_ rgb: SIMD3<Float>) -> SIMD3<Float> {
