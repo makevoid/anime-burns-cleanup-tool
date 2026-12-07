@@ -10,7 +10,7 @@ import BurnOllama
 final class InspectorViewModel: ObservableObject {
     let services: AppServices
     @Published var options = CleanupOptions()
-    @Published var mode: InspectionMode = .levels
+    @Published var mode: InspectionMode = .cleaned
     @Published var inspectCleaned = false
     @Published var splitEnabled = true
     @Published var split = 0.5
@@ -34,12 +34,14 @@ final class InspectorViewModel: ObservableObject {
     @Published var progress = 0.0
     @Published var status = "Open an image or video to begin."
     @Published var error: String?
-    @Published var ollamaURL = "http://127.0.0.1:11434"
-    @Published var ollamaModel = "molmo3:4b"
-    @Published var deepSigma: Float = 11.5
-    @Published var protectRadius = 68.0
-    @Published var deepBackground = true
-    @Published var bitrate = 35_000_000
+    // Preferences (Settings window), persisted between launches.
+    private static let defaults = UserDefaults.standard
+    @Published var ollamaURL = defaults.string(forKey: "ollamaURL") ?? "http://127.0.0.1:11434" { didSet { Self.defaults.set(ollamaURL, forKey: "ollamaURL") } }
+    @Published var ollamaModel = defaults.string(forKey: "ollamaModel") ?? "molmo3:4b" { didSet { Self.defaults.set(ollamaModel, forKey: "ollamaModel") } }
+    @Published var deepSigma = defaults.object(forKey: "deepSigma") as? Float ?? 11.5 { didSet { Self.defaults.set(deepSigma, forKey: "deepSigma") } }
+    @Published var protectRadius = defaults.object(forKey: "protectRadius") as? Double ?? 68.0 { didSet { Self.defaults.set(protectRadius, forKey: "protectRadius") } }
+    @Published var deepBackground = defaults.object(forKey: "deepBackground") as? Bool ?? true { didSet { Self.defaults.set(deepBackground, forKey: "deepBackground") } }
+    @Published var bitrate = defaults.object(forKey: "bitrate") as? Int ?? 35_000_000 { didSet { Self.defaults.set(bitrate, forKey: "bitrate") } }
     @Published private(set) var maskOverlay: PixelImage?
     let player = AVPlayer()
     private var displayPixels: PixelImage?

@@ -18,33 +18,35 @@ Use Xcode's selected Swift toolchain (`xcode-select -p`). The package requires S
 
 ## Inspector workflow
 
-1. Use **Open**, ⌘O, drag a media file into the window, or paste an image with ⌘V.
-2. Choose **RGB levels**, then click a flat region to establish its reference color. Increase gain to expose subtle color differences.
-3. Select **Color boost**, **Residual map** or **Sine bands** for broader inspection.
-4. Tune **Radius**, **Chroma σ**, **Luma σ**, and **Passes**. Start with the defaults; increase chroma sigma for stronger color streaks and radius for broader bands.
-5. Choose **Cleaned**, use the comparison slider, and toggle **Re-inspect cleaned** to inspect the result with the same diagnostics. Fit, 100%, and 200% zoom are available.
-6. Add up to four evidence spots. Export the cleaned PNG, current diagnostic PNG, or a labeled four-column evidence PNG. A report uses the selected spot if none were saved.
+The window is a canvas with a trailing inspector (toggle with the toolbar button or ⌃⌘I). Rarely changed options are folded away: **Fine-Tune**, **Evidence Spots** and **Local AI Deep Clean** are collapsible in the inspector, and export quality and Ollama configuration live in **Settings** (⌘,).
+
+1. Use the **+** toolbar button, ⌘O, drag a media file into the window, paste an image with ⌘V, or open a file with the app from Finder.
+2. The image opens in **Cleaned** with a before/after divider; drag the handle on the image to compare. Toggle comparison with the toolbar button or ⌘K.
+3. Choose **Strength** (Light / Medium / Strong = one to three passes). Expand **Fine-Tune** for radius, chroma σ, luma σ, dither, and background flattening.
+4. Choose **Inspect** for diagnostics; the menu beside it switches between **RGB levels**, **Color boost**, **Residual map** and **Sine bands**, and can inspect the cleaned result. Only the controls for the active diagnostic are shown. In RGB levels, click a flat region to set the reference color.
+5. Zoom from the toolbar or View menu: Fit ⌘0, 100% ⌘1, 200% ⌘2.
+6. Add up to four evidence spots. The toolbar **Export** menu (or ⌘S for the cleaned image) saves the cleaned PNG, current view, or a four-column evidence PNG. A report uses the selected point if none were saved.
 
 Image codecs depend on the macOS ImageIO decoder (PNG/JPEG/WebP and supported native formats). PNG preserves subtle source variation better than JPEG. Very large inputs are limited to 80 megapixels and may still exceed available GPU/system memory.
 
 ## Video workflow
 
-Open an MP4/MOV using a codec supported by AVFoundation. The actual frame index drives the scrubber, `−10f`, `−1f`, `+1f`, and `+10f` controls. Left/right arrows step one frame. Space starts/stops original playback; pause to inspect the nearest frame.
+Open an MP4/MOV using a codec supported by AVFoundation. A floating transport bar shows play/pause, single-frame steps and an exact-frame scrubber driven by the real frame index. ← / → step one frame, ⇧← / ⇧→ step ten, Space plays the original; pausing inspects the nearest frame.
 
-Use **Clean all frames → MP4** to process the complete video with current standard cleanup settings. Choose 20, 35 or 50 Mbps. Progress and cancellation are shown at the bottom. Audio is retained as described in [processing](processing.md). The current frame can also be saved as PNG or an evidence panel.
+**Export Cleaned Video…** in the inspector (or ⇧⌘E) processes the complete video with the current standard cleanup settings. Choose 20, 35 or 50 Mbps in Settings › Export. Progress and cancellation are shown in the status bar. Audio is retained as described in [processing](processing.md). The current frame can also be saved as PNG or an evidence panel.
 
 WebM/MKV/AVI and codecs outside AVFoundation support are not normalized automatically. Convert them to a supported MP4/MOV with your preferred converter first. H.264 export currently requires even dimensions. Optional AI deep cleanup applies to the current frame only.
 
 ## Local AI
 
-Expand **Local AI deep cleanup**, enter a locally installed Molmo model name, and check Ollama. The endpoint must be loopback (default `http://127.0.0.1:11434`). **Deep clean** runs segmentation/protection and updates the selected image. **AI mask** displays the affected regions. **Reset AI result** returns to standard cleanup. No model is installed automatically.
+Set the Ollama URL, Molmo model name and deep-clean strength/protection in Settings › Local AI, and use **Check Connection** there. The endpoint must be loopback (default `http://127.0.0.1:11434`). In the inspector, expand **Local AI Deep Clean** and press **Deep Clean** to run segmentation/protection on the selected image or frame. **Show Mask** displays the affected regions; **Reset** returns to standard cleanup. No model is installed automatically.
 
 ## Command-line scripts
 
 | Script | Purpose |
 | --- | --- |
 | `scripts/run.sh` | Build release `.app`, then open it |
-| `scripts/build.sh` | Build CLI/GUI, package resources and sign local `.app` |
+| `scripts/build.sh` | Build CLI/GUI, package resources and sign local `.app` (`APP_DIR=…` overrides the destination) |
 | `scripts/test.sh` | Release-mode unit and native media integration tests; requires Metal for GPU tests |
 | `scripts/cli.sh` | Build and invoke the headless CLI with supplied arguments |
 | `scripts/validate-demos.sh` | Process three frames from each `tmp/demo-sources/*.mp4`, save PNG evidence and JSON timings |
