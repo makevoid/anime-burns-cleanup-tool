@@ -1,1 +1,20 @@
-tmp
+# Local reference checkout, demo inputs, generated media, and packaged apps
+/tmp/
+/artifacts/
+/dist/
+
+# SwiftPM and Xcode build products; keep shared project configuration trackable
+/.build/
+/DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Local environment overrides and credentials; examples may be committed
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# macOS metadata and local run logs
+.DS_Store
+/*.log
