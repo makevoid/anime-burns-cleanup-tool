@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Xcode/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" alt="AnimeBurnsCleanupTool app icon" width="128" height="128">
+  <a><img src="Xcode/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" alt="AnimeBurnsCleanupTool app icon" width="128" height="128"></a>
 </p>
 
 <h1 align="center">AnimeBurnsCleanupTool for macOS</h1>
