@@ -43,7 +43,7 @@ SwiftPM package (`Package.swift`, Swift 6 tools, **Swift 5 language mode**). Tar
 Key invariants:
 - Option changes debounce 120 ms; request IDs + cancellation stop stale results from replacing a newer document/frame.
 - Processors are synchronous; cancellation is checked between GPU passes / per CPU row.
-- Outputs are written atomically (video via a unique sibling temp dir, then move). Writing to the source path is rejected.
+- Outputs are written atomically (video via a unique Foundation item-replacement directory on the destination volume, then move). Writing to the source path is rejected.
 - Processing runs entirely locally, with no network clients or model services.
 
 Further detail: `docs/architecture.md`, `docs/classes.md`, `docs/processing.md` (pipeline equations and defaults), `docs/usage.md`, `docs/validation.md` (test coverage, benchmarks, known limits).

@@ -8,6 +8,8 @@
 /DerivedData/
 xcuserdata/
 *.xcuserstate
+# This public capability declaration must survive global *.entitlements ignore rules.
+!/Xcode/BurnInspector.entitlements
 
 # Local environment overrides and credentials; examples may be committed
 .env

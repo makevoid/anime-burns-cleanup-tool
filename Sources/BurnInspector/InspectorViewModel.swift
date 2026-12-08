@@ -43,6 +43,7 @@ final class InspectorViewModel: ObservableObject {
     private var processingTask: Task<Void, Never>?
     private var renderTask: Task<Void, Never>?
     private var operationTask: Task<Void, Never>?
+    private var sourceAccess: SecurityScopedFileAccess?
     private var revision = UUID()
     private var renderRevision = UUID()
     var engineName: String { services.processor.name }
@@ -60,6 +61,8 @@ final class InspectorViewModel: ObservableObject {
         guard !working else { return }
         cancelPreview(); player.pause(); playing = false; working = true; status = "Opening \(url.lastPathComponent)…"
         operationTask = Task { [self] in
+            let access = SecurityScopedFileAccess(url)
+            defer { withExtendedLifetime(access) {} }
             do {
                 let services = services
                 let loader = Task.detached { () -> (PixelImage, VideoSource?) in
@@ -71,6 +74,7 @@ final class InspectorViewModel: ObservableObject {
                 try Task.checkCancellation()
                 fileURL = url; video = loaded.1; frameIndex = 0; lastSnapshot = nil
                 player.replaceCurrentItem(with: loaded.1 == nil ? nil : AVPlayerItem(url: url))
+                sourceAccess = access
                 install(loaded.0); working = false; process()
             } catch { finish(error) }
         }
@@ -79,6 +83,7 @@ final class InspectorViewModel: ObservableObject {
         guard !working, let data = NSPasteboard.general.data(forType: .tiff), let bitmap = NSBitmapImageRep(data: data), let cg = bitmap.cgImage else { return }
         do {
             cancelPreview(); player.pause(); playing = false; player.replaceCurrentItem(with: nil)
+            sourceAccess = nil
             fileURL = nil; video = nil; frameIndex = 0; lastSnapshot = nil; install(try PixelImage(cgImage: cg)); process()
         } catch { self.error = error.localizedDescription }
     }
@@ -162,6 +167,8 @@ final class InspectorViewModel: ObservableObject {
         guard canExport, let original, let snapshot else { return }
         let panel = NSSavePanel(); panel.allowedContentTypes = [.png]; panel.nameFieldStringValue = "\(fileURL?.deletingPathExtension().lastPathComponent ?? "image")-\(kind).png"
         guard panel.runModal() == .OK, let url = panel.url else { return }
+        let access = SecurityScopedFileAccess(url)
+        defer { withExtendedLifetime(access) {} }
         if let fileURL, url.standardizedFileURL.resolvingSymlinksInPath() == fileURL.standardizedFileURL.resolvingSymlinksInPath() { error = "Choose a different file to preserve the original."; return }
         do {
             let pixels = kind == "cleaned" ? snapshot.result.cleaned : (displayPixels ?? original)
@@ -176,6 +183,8 @@ final class InspectorViewModel: ObservableObject {
         let options = options, services = services, bitrate = bitrate, start = Date()
         status = "Exporting all frames with \(engineName)…"
         operationTask = Task { [self] in
+            let access = SecurityScopedFileAccess(url)
+            defer { withExtendedLifetime(access) {} }
             do {
                 try await services.videos.export(video, to: url, processor: services.processor, options: options, bitrate: bitrate) { value in
                     Task { @MainActor [weak self] in self?.progress = value }
@@ -184,4 +193,16 @@ final class InspectorViewModel: ObservableObject {
             } catch { finish(error) }
         }
     }
+}
+
+/// Keep a user-selected URL accessible for the entire asynchronous operation/document lifetime.
+/// Unscoped URLs (including the command-line build) don't need a balanced stop call.
+private final class SecurityScopedFileAccess {
+    private let url: URL
+    private let started: Bool
+    init(_ url: URL) {
+        self.url = url
+        started = url.startAccessingSecurityScopedResource()
+    }
+    deinit { if started { url.stopAccessingSecurityScopedResource() } }
 }

@@ -76,8 +76,13 @@ public final class VideoFileService: VideoFileServicing {
         guard width > 0, height > 0, width % 2 == 0, height % 2 == 0 else { throw BurnError.message("H.264 export requires even video dimensions.") }
         // Isolate AVFoundation safe-save sidecars as well as the MP4. Cancelling a
         // writer can leave a .sb-* file; deleting our private directory contains it.
-        let temporaryDirectory = url.deletingLastPathComponent().appendingPathComponent(".burn-\(UUID().uuidString)", isDirectory: true)
-        try FileManager.default.createDirectory(at: temporaryDirectory, withIntermediateDirectories: false)
+        // A save-panel grant covers the destination, not arbitrary sibling paths. Foundation
+        // supplies a sandbox-accessible staging directory on the destination's volume so the
+        // completed export can still be installed atomically.
+        let temporaryDirectory = try FileManager.default.url(for: .itemReplacementDirectory,
+                                                              in: .userDomainMask,
+                                                              appropriateFor: url,
+                                                              create: true)
         defer { try? FileManager.default.removeItem(at: temporaryDirectory) }
         let temporary = temporaryDirectory.appendingPathComponent("cleaned.mp4")
         let writer = try AVAssetWriter(outputURL: temporary, fileType: .mp4)

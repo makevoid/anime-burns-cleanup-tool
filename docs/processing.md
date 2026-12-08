@@ -36,4 +36,4 @@ The scrubber uses actual presentation timestamps rather than `frame / nominalFPS
 
 Export streams decoded BGRA buffers through the Metal processor, then submits cleaned buffers to the H.264 writer. It preserves presentation timestamps, duration, encoded dimensions and preferred orientation. The writer receives BT.709 color metadata. H.264 re-encoding is lossy; the default 35 Mbps minimizes added banding. The first AAC audio track is passed through; other supported audio is converted to stereo AAC at 192 kbps. Additional audio tracks, subtitles, chapters and auxiliary tracks are not copied.
 
-Video output is first completed at a unique sibling temporary directory. Cancellation or errors preserve the existing destination. Input and output cannot name the same source file. MP4 export uses the selected cleanup parameters for every frame.
+Video output is first completed in a unique Foundation item-replacement directory on the destination volume, compatible with sandbox save-panel access. Cancellation or errors preserve the existing destination. Input and output cannot name the same source file. MP4 export uses the selected cleanup parameters for every frame.

@@ -41,13 +41,13 @@ Export drains video and audio in concurrent tasks with backpressure from the wri
 
 ## Storage and privacy
 
-The app reads local file URLs. Image export uses atomic file writes; MP4 export uses a unique sibling temporary directory and a final move/replacement. Saving to the current source path is rejected. Opening a new document does not modify the source.
+The app reads local file URLs. Image export uses atomic file writes; MP4 export uses a unique Foundation item-replacement directory on the destination volume and a final move/replacement. This supports sandbox save-panel grants without requesting access to arbitrary sibling paths. Saving to the current source path is rejected. Opening a new document does not modify the source.
 
 All processing runs locally without network services, downloaded models, telemetry, API keys, or accounts.
 
 ## Packaging
 
-The repository is an SPM project, also openable in Xcode through `Package.swift`. `scripts/build.sh` produces an optimized executable and copies its SwiftPM Metal resource bundle into a macOS app, then signs it ad hoc. This is a local development build, not a notarized distribution release. The Metal source is compiled by the driver once when the processor initializes.
+The repository has a Swift package and a native application project, `BurnInspector.xcodeproj`, which links the local package libraries for signed Mac App Store archives. See [Xcode setup](xcode.md). `scripts/build.sh` produces an optimized executable, copies only the named SwiftPM Metal resource bundle, license notice, and privacy manifest into a fresh macOS app, then signs it ad hoc and verifies the bundle allowlist. This is a local development build, not a distribution release. The Metal source is compiled by the driver once when the processor initializes.
 
 ## Playback crash regression
 

@@ -3,15 +3,18 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 swift build -c release
 bin_dir="$(swift build -c release --show-bin-path)"
-app_dir="${APP_DIR:-$PWD/dist/Burn Inspector.app}"
+destination="${APP_DIR:-$PWD/dist/Burn Inspector.app}"
+[[ "$destination" == *.app ]] || { printf 'APP_DIR must end in .app\n' >&2; exit 1; }
+mkdir -p "$(dirname "$destination")"
+staging="$(mktemp -d "$(dirname "$destination")/.burn-inspector-build.XXXXXX")"
+trap 'rm -rf "$staging"' EXIT
+app_dir="$staging/Burn Inspector.app"
 mkdir -p "$app_dir/Contents/MacOS" "$app_dir/Contents/Resources"
 cp "$bin_dir/BurnInspector" "$app_dir/Contents/MacOS/BurnInspector"
 # SwiftPM resource lookup supports a bundle beside the executable on macOS.
-for resource in "$bin_dir"/*.bundle; do
-  [ -d "$resource" ] || continue
-  cp -R "$resource" "$app_dir/Contents/Resources/"
-done
+cp -R "$bin_dir/BurnInspector_BurnProcessing.bundle" "$app_dir/Contents/Resources/"
 cp THIRD_PARTY_LICENSES.txt "$app_dir/Contents/Resources/"
+cp Xcode/PrivacyInfo.xcprivacy "$app_dir/Contents/Resources/"
 cat > "$app_dir/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -32,4 +35,8 @@ cat > "$app_dir/Contents/Info.plist" <<'PLIST'
 </dict></plist>
 PLIST
 codesign --force --deep --sign - "$app_dir"
-printf 'Built %s\n' "$app_dir"
+./scripts/verify-app-bundle.sh "$app_dir"
+# Replace only after packaging succeeds; rebuilding cannot retain stale test assets.
+rm -rf "$destination"
+mv "$app_dir" "$destination"
+printf 'Built %s\n' "$destination"

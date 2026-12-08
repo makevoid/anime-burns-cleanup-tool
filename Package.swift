@@ -9,7 +9,8 @@ let package = Package(
         .executable(name: "burn-inspector", targets: ["BurnInspectorCLI"]),
         .library(name: "BurnCore", targets: ["BurnCore"]),
         .library(name: "BurnProcessing", targets: ["BurnProcessing"]),
-        .library(name: "BurnMedia", targets: ["BurnMedia"])
+        .library(name: "BurnMedia", targets: ["BurnMedia"]),
+        .library(name: "BurnPlayback", targets: ["BurnPlayback"])
     ],
     targets: [
         .target(name: "BurnCore"),

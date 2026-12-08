@@ -1,0 +1,312 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+		B97D7CF8415E7355466787C5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xml;
+			path = "Xcode/PrivacyInfo.xcprivacy";
+			sourceTree = SOURCE_ROOT;
+		};
+		426DD24CF1F167E9B9B772DD = {
+			isa = PBXBuildFile;
+			fileRef = B97D7CF8415E7355466787C5;
+		};
+		7B37D5EC26598833D9F1C37F = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "ApplicationLifecycle.swift";
+			sourceTree = "<group>";
+		};
+		21F1E47DFA9338E52975D5AC = {
+			isa = PBXBuildFile;
+			fileRef = 7B37D5EC26598833D9F1C37F;
+		};
+		9C64A9E9BE1EE277C6F31769 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "InspectorSidebar.swift";
+			sourceTree = "<group>";
+		};
+		0D2600C8121EBFE2E74F49BE = {
+			isa = PBXBuildFile;
+			fileRef = 9C64A9E9BE1EE277C6F31769;
+		};
+		FED28C1DF04381ACE3BEE1EF = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "InspectorView.swift";
+			sourceTree = "<group>";
+		};
+		A1D25346BB90A5C0E2E85F25 = {
+			isa = PBXBuildFile;
+			fileRef = FED28C1DF04381ACE3BEE1EF;
+		};
+		D6B99CD4C12591A685499420 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "InspectorViewModel.swift";
+			sourceTree = "<group>";
+		};
+		204F2C9D19CB31EDE04C0962 = {
+			isa = PBXBuildFile;
+			fileRef = D6B99CD4C12591A685499420;
+		};
+		AF4EF8BB6D9FB2F8638FC9C0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "ProcessingCoordinator.swift";
+			sourceTree = "<group>";
+		};
+		08E7C0725431750ACDBAD4A2 = {
+			isa = PBXBuildFile;
+			fileRef = AF4EF8BB6D9FB2F8638FC9C0;
+		};
+		A9404A0CFDE799868676E412 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "SettingsView.swift";
+			sourceTree = "<group>";
+		};
+		A418AACFC3531DED3126AE4C = {
+			isa = PBXBuildFile;
+			fileRef = A9404A0CFDE799868676E412;
+		};
+		0F858FE4DAF52EF568BA2EFC = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "main.swift";
+			sourceTree = "<group>";
+		};
+		60DF6214642745B69334ED63 = {
+			isa = PBXBuildFile;
+			fileRef = 0F858FE4DAF52EF568BA2EFC;
+		};
+		FECFB5620D59CF8D6F38A56A = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "Xcode/Info.plist";
+			sourceTree = SOURCE_ROOT;
+		};
+		C5CE5476AF18047E88FD1E04 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = "Xcode/BurnInspector.entitlements";
+			sourceTree = SOURCE_ROOT;
+		};
+		514435B5E8D93B8730533801 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = "Xcode/Assets.xcassets";
+			sourceTree = SOURCE_ROOT;
+		};
+		0AF0D78D1093C2EF6D26B34E = {
+			isa = PBXFileReference;
+			lastKnownFileType = text;
+			path = "THIRD_PARTY_LICENSES.txt";
+			sourceTree = SOURCE_ROOT;
+		};
+		5D786ABECC8D35B1AA3E6ABC = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Package.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		0D8F175544A576DF341019D6 = {
+			isa = PBXBuildFile;
+			fileRef = 514435B5E8D93B8730533801;
+		};
+		1218CE45945F982566C46869 = {
+			isa = PBXBuildFile;
+			fileRef = 0AF0D78D1093C2EF6D26B34E;
+		};
+		E54BA699820D3B38EE3216FE = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C;
+			productName = BurnCore;
+		};
+		4CC6ED35BB03B2A0CB44C90F = {
+			isa = PBXBuildFile;
+			productRef = E54BA699820D3B38EE3216FE;
+		};
+		078241F3DEE93A65AF87CDE1 = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C;
+			productName = BurnProcessing;
+		};
+		C13581B844CDBD61BDE102DB = {
+			isa = PBXBuildFile;
+			productRef = 078241F3DEE93A65AF87CDE1;
+		};
+		F690FC28AF685BBDED638002 = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C;
+			productName = BurnMedia;
+		};
+		DACCBC552B1755D82023CEDD = {
+			isa = PBXBuildFile;
+			productRef = F690FC28AF685BBDED638002;
+		};
+		E0ED9B433C077CBDC18C2279 = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C;
+			productName = BurnPlayback;
+		};
+		FD721847DE56BD08A991AECB = {
+			isa = PBXBuildFile;
+			productRef = E0ED9B433C077CBDC18C2279;
+		};
+		7D1043473D55BFA90E8530D3 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = "Burn Inspector.app";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		BCE16DD0260827ECF338C787 = {
+			isa = PBXGroup;
+			children = (7B37D5EC26598833D9F1C37F, 9C64A9E9BE1EE277C6F31769, FED28C1DF04381ACE3BEE1EF, D6B99CD4C12591A685499420, AF4EF8BB6D9FB2F8638FC9C0, A9404A0CFDE799868676E412, 0F858FE4DAF52EF568BA2EFC,);
+			path = Sources/BurnInspector;
+			sourceTree = "<group>";
+		};
+		0652E436F42D75F5672A8BD9 = {
+			isa = PBXGroup;
+			children = (B97D7CF8415E7355466787C5, FECFB5620D59CF8D6F38A56A, C5CE5476AF18047E88FD1E04, 514435B5E8D93B8730533801,);
+			name = Xcode;
+			sourceTree = "<group>";
+		};
+		FBDC4F23F93125BBEEAE800C = {
+			isa = PBXGroup;
+			children = (7D1043473D55BFA90E8530D3,);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DC76E9F0C0006E8F919E0C51 = {
+			isa = PBXGroup;
+			children = (BCE16DD0260827ECF338C787, 0652E436F42D75F5672A8BD9, 5D786ABECC8D35B1AA3E6ABC, 0AF0D78D1093C2EF6D26B34E, FBDC4F23F93125BBEEAE800C,);
+			sourceTree = "<group>";
+		};
+		36D0981B3375D78BE03EA987 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (21F1E47DFA9338E52975D5AC, 0D2600C8121EBFE2E74F49BE, A1D25346BB90A5C0E2E85F25, 204F2C9D19CB31EDE04C0962, 08E7C0725431750ACDBAD4A2, A418AACFC3531DED3126AE4C, 60DF6214642745B69334ED63,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4F0AA52D656A3D75867F784B = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (4CC6ED35BB03B2A0CB44C90F, C13581B844CDBD61BDE102DB, DACCBC552B1755D82023CEDD, FD721847DE56BD08A991AECB,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0189424A5A60FED329FA868E = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (426DD24CF1F167E9B9B772DD, 0D8F175544A576DF341019D6, 1218CE45945F982566C46869,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		582681C2EAE02B3F3D399C0C = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+		0E8A3AD980EC179856012B7E = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F497FD0CF9CA1625C4A860DE;
+			buildPhases = (36D0981B3375D78BE03EA987, 4F0AA52D656A3D75867F784B, 0189424A5A60FED329FA868E,);
+			buildRules = ();
+			dependencies = ();
+			name = "Burn Inspector";
+			packageProductDependencies = (E54BA699820D3B38EE3216FE, 078241F3DEE93A65AF87CDE1, F690FC28AF685BBDED638002, E0ED9B433C077CBDC18C2279,);
+			productName = "Burn Inspector";
+			productReference = 7D1043473D55BFA90E8530D3;
+			productType = "com.apple.product-type.application";
+		};
+		E6DE6C99132752C914FEF632 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = "NO";
+				CLANG_ENABLE_MODULES = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				COPY_PHASE_STRIP = "NO";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = "NO";
+				MACOSX_DEPLOYMENT_TARGET = "14.0";
+				SDKROOT = "macosx";
+				SWIFT_COMPILATION_MODE = "wholemodule";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = "5.0";
+			};
+			name = Release;
+		};
+		49EA05A46B1A86EA7E413B43 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (E6DE6C99132752C914FEF632,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		639A7CA24D39909E713B47F7 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				CODE_SIGN_ENTITLEMENTS = "Xcode/BurnInspector.entitlements";
+				CODE_SIGN_STYLE = "Automatic";
+				COMBINE_HIDPI_IMAGES = "YES";
+				CURRENT_PROJECT_VERSION = "1";
+				ENABLE_APP_SANDBOX = "YES";
+				ENABLE_HARDENED_RUNTIME = "YES";
+				ENABLE_USER_SELECTED_FILES = "readwrite";
+				GENERATE_INFOPLIST_FILE = "NO";
+				INFOPLIST_FILE = "Xcode/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MARKETING_VERSION = "1.0.0";
+				OTHER_SWIFT_FLAGS = "$(inherited) -parse-as-library";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.makevoid.burn-inspector";
+				PRODUCT_MODULE_NAME = "BurnInspectorApp";
+				PRODUCT_NAME = "Burn Inspector";
+				SKIP_INSTALL = "NO";
+				SUPPORTED_PLATFORMS = "macosx";
+			};
+			name = Release;
+		};
+		F497FD0CF9CA1625C4A860DE = {
+			isa = XCConfigurationList;
+			buildConfigurations = (639A7CA24D39909E713B47F7,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		98F54143AB4E86B28C3AFEE0 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0E8A3AD980EC179856012B7E = {
+						CreatedOnToolsVersion = 16.0;
+						SystemCapabilities = {
+							com.apple.Sandbox = {
+								enabled = 1;
+							};
+							com.apple.HardenedRuntime = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = 49EA05A46B1A86EA7E413B43;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = DC76E9F0C0006E8F919E0C51;
+			packageReferences = (582681C2EAE02B3F3D399C0C,);
+			productRefGroup = FBDC4F23F93125BBEEAE800C;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (0E8A3AD980EC179856012B7E,);
+		};
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0;
+}

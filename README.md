@@ -16,6 +16,8 @@ Requires macOS 14+, Xcode with its Swift toolchain selected, and a Metal-capable
 
 See [usage and scripts](docs/usage.md), [architecture](docs/architecture.md), [class reference](docs/classes.md), [processing pipeline](docs/processing.md), and [validation](docs/validation.md).
 
+For Xcode development and Mac App Store / TestFlight distribution, open **`BurnInspector.xcodeproj`** and select the **Burn Inspector** scheme. See [Xcode setup and publishing](docs/xcode.md) for signing, the app icon, archiving, and bundle verification. The app target uses Release builds and App Sandbox; test/demo assets are excluded from the bundle.
+
 ```sh
 ./scripts/test.sh
 ./scripts/validate-demos.sh --export-video
