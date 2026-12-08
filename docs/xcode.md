@@ -1,15 +1,15 @@
 # Xcode and Mac App Store distribution
 
-Open `BurnInspector.xcodeproj` (Xcode with Swift 6 tools), select the **Burn Inspector** scheme and **My Mac**, then use Product → Run. The shared scheme uses Release for Run, Profile, Analyze, and Archive. The app supports macOS 14+; archives contain both Apple silicon and Intel code.
+Open `AnimeBurnsCleanupTool.xcodeproj` (Xcode with Swift 6 tools), select the **AnimeBurnsCleanupTool** scheme and **My Mac**, then use Product → Run. The shared scheme uses Release for Run, Profile, Analyze, and Archive. The app supports macOS 14+; archives contain both Apple silicon and Intel code.
 
-The native application target compiles the existing `Sources/BurnInspector` files and links the four libraries from the local Swift package. There are no remote packages or project-generation tools to install. When adding a GUI Swift file outside Xcode, also add it to the app target's Compile Sources. Library sources remain managed by `Package.swift`. Run the existing tests with `./scripts/test.sh`; the application scheme does not contain a separate test target.
+The native application target compiles the existing `Sources/AnimeBurnsCleanupTool` files and links the four libraries from the local Swift package. There are no remote packages or project-generation tools to install. When adding a GUI Swift file outside Xcode, also add it to the app target's Compile Sources. Library sources remain managed by `Package.swift`. Run the existing tests with `./scripts/test.sh`; the application scheme does not contain a separate test target.
 
 ## Configure your release
 
-1. Add your Apple Developer account in Xcode Settings → Accounts. In the **Burn Inspector** target's Signing & Capabilities, select your paid developer **Team** and keep automatic signing enabled. No personal team or signing identity is committed.
-2. Confirm the bundle identifier (`com.makevoid.burn-inspector`) is available in your account and matches the macOS app record you create in App Store Connect. Change it in the target's build settings if needed.
+1. Add your Apple Developer account in Xcode Settings → Accounts. In the **AnimeBurnsCleanupTool** target's Signing & Capabilities, confirm your developer **Team** and keep automatic signing enabled.
+2. Confirm the bundle identifier (`com.makevoid.anime-burns-cleanup-tool`) is available in your account and matches the macOS app record you create in App Store Connect. Change it in the target's build settings if needed.
 3. Set **Marketing Version** and **Current Project Version** in the target's build settings. Increment the build number for each upload.
-4. Fill `Xcode/Assets.xcassets/AppIcon.appiconset` in Xcode with your production icon, including the 512 pt @2x (1024 × 1024 px) image. The committed catalog contains empty slots; an unsigned archive builds without artwork, but App Store submission still needs an icon.
+4. Review the included production icon in `Xcode/Assets.xcassets/AppIcon.appiconset`, including the 512 pt @2x (1024 × 1024 px) image.
 5. Run the signed, sandboxed app. Check Open, Finder Open With, image save, video playback, video export to a new file, replacement of an existing export, and cancellation. Choose files and destinations through the app's panels; command-line paths alone do not grant sandbox access.
 6. Use Product → Archive, then **Distribute App → App Store Connect** in Organizer. After Apple processes the upload, manage TestFlight testing or submit the version for review in App Store Connect. Complete the store listing, screenshots, support/privacy URLs, and privacy answers there.
 
@@ -20,20 +20,20 @@ See Apple's [App Sandbox configuration](https://developer.apple.com/documentatio
 ## Verify an archive without signing credentials
 
 ```sh
-xcodebuild -project BurnInspector.xcodeproj \
-  -scheme 'Burn Inspector' -configuration Release \
+xcodebuild -project AnimeBurnsCleanupTool.xcodeproj \
+  -scheme 'AnimeBurnsCleanupTool' -configuration Release \
   -destination 'generic/platform=macOS' -derivedDataPath DerivedData \
-  -archivePath 'artifacts/xcode/Burn Inspector.xcarchive' \
+  -archivePath 'artifacts/xcode/AnimeBurnsCleanupTool.xcarchive' \
   CODE_SIGNING_ALLOWED=NO archive
 
 ./scripts/verify-app-bundle.sh \
-  'artifacts/xcode/Burn Inspector.xcarchive/Products/Applications/Burn Inspector.app'
+  'artifacts/xcode/AnimeBurnsCleanupTool.xcarchive/Products/Applications/AnimeBurnsCleanupTool.app'
 ```
 
 This checks compilation and packaging, not distribution signing or Apple's upload validation. Use Xcode with your selected team to produce the signed archive for uploading.
 
 ## Bundle contents
 
-The app includes only its executable, app metadata/signature, production icon assets, privacy manifest, MIT license notice, and the `BurnInspector_BurnProcessing.bundle` containing `Bilateral.metal`. The local libraries link into the executable. Debug symbols remain outside the `.app` in the archive. The CLI, tests, `tmp/`, `artifacts/`, reference checkout, demo inputs/outputs, docs, and screenshots are not resources of the app target.
+The app includes only its executable, app metadata/signature, production icon assets, privacy manifest, MIT license notice, and the `AnimeBurnsCleanupTool_BurnProcessing.bundle` containing `Bilateral.metal`. The local libraries link into the executable. Debug symbols remain outside the `.app` in the archive. The CLI, tests, `tmp/`, `artifacts/`, reference checkout, demo inputs/outputs, docs, and screenshots are not resources of the app target.
 
 `verify-app-bundle.sh` rejects files outside this explicit allowlist. Run it against the application in each release archive. It also runs automatically in `scripts/build.sh`, which packages only the named shader bundle into a fresh staging app, avoiding wildcard copies and stale assets from earlier builds. The script-built app remains an ad-hoc-signed local development build; use the Xcode project for App Store distribution.

@@ -1,11 +1,11 @@
 import SwiftUI
 
 @main
-struct BurnInspectorApp: App {
+struct AnimeBurnsCleanupToolApp: App {
     @NSApplicationDelegateAdaptor(ApplicationLifecycle.self) private var lifecycle
     @StateObject private var model = InspectorViewModel()
     var body: some Scene {
-        Window("Burn Inspector", id: "inspector") { InspectorView(model: model).frame(minWidth: 900, minHeight: 600)
+        Window("AnimeBurnsCleanupTool", id: "inspector") { InspectorView(model: model).frame(minWidth: 900, minHeight: 600)
                 .onAppear { lifecycle.openFile = { [model] url in model.open(url) } }
         }
             .defaultSize(width: 1380, height: 900)

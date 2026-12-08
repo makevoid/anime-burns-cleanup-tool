@@ -1,15 +1,15 @@
 # Architecture
 
-Burn Inspector is a native macOS application composed of independent Swift Package Manager targets. SwiftUI owns presentation; framework-specific I/O and processing live behind service protocols. The port does not embed the JavaScript app or start a local web server.
+AnimeBurnsCleanupTool is a native macOS application composed of independent Swift Package Manager targets. SwiftUI owns presentation; framework-specific I/O and processing live behind service protocols. The port does not embed the JavaScript app or start a local web server.
 
 ```mermaid
 flowchart TD
-    GUI[BurnInspector: SwiftUI views + ViewModel] --> Services[AppServices composition root]
+    GUI[AnimeBurnsCleanupTool: SwiftUI views + ViewModel] --> Services[AppServices composition root]
     Services --> Coordinator[ProcessingCoordinator actor]
     Coordinator --> Processing[BurnProcessing]
     Services --> Media[BurnMedia]
     GUI --> Playback[BurnPlayback: native AVPlayerView]
-    CLI[burn-inspector CLI] --> Processing
+    CLI[anime-burns-cleanup-tool CLI] --> Processing
     CLI --> Media
     Media --> Core[BurnCore]
     Processing --> Core
@@ -25,9 +25,9 @@ flowchart TD
 | `BurnProcessing` | Metal implementation, deterministic CPU reference, background flattening | BurnCore, Metal |
 | `BurnMedia` | Image decode/encode, video index/seek/export | BurnCore, AVFoundation, ImageIO |
 | `BurnPlayback` | Native SwiftUI/AppKit playback surface with explicit AVKit linkage | SwiftUI, AVKit |
-| `BurnInspector` | Application composition, asynchronous state, SwiftUI views, file panels | Service modules |
-| `BurnInspectorCLI` | Scriptable cleanup and reproducible benchmarks | Core, processing, media |
-| `BurnInspectorTests` | Algorithm, file, GPU and video integration checks | Service modules |
+| `AnimeBurnsCleanupTool` | Application composition, asynchronous state, SwiftUI views, file panels | Service modules |
+| `AnimeBurnsCleanupToolCLI` | Scriptable cleanup and reproducible benchmarks | Core, processing, media |
+| `AnimeBurnsCleanupToolTests` | Algorithm, file, GPU and video integration checks | Service modules |
 
 `AppServices` is the composition root. It chooses implementations once and injects protocol existentials. `ImageProcessing`, `InspectionAnalyzing`, `ImageFileServicing`, and `VideoFileServicing` provide replacement boundaries. Service classes are final; behavior is composed rather than inherited. `PixelImage`, options, metrics and results are value types.
 
@@ -47,7 +47,7 @@ All processing runs locally without network services, downloaded models, telemet
 
 ## Packaging
 
-The repository has a Swift package and a native application project, `BurnInspector.xcodeproj`, which links the local package libraries for signed Mac App Store archives. See [Xcode setup](xcode.md). `scripts/build.sh` produces an optimized executable, copies only the named SwiftPM Metal resource bundle, license notice, and privacy manifest into a fresh macOS app, then signs it ad hoc and verifies the bundle allowlist. This is a local development build, not a distribution release. The Metal source is compiled by the driver once when the processor initializes.
+The repository has a Swift package and a native application project, `AnimeBurnsCleanupTool.xcodeproj`, which links the local package libraries for signed Mac App Store archives. See [Xcode setup](xcode.md). `scripts/build.sh` produces an optimized executable, copies only the named SwiftPM Metal resource bundle, license notice, and privacy manifest into a fresh macOS app, then signs it ad hoc and verifies the bundle allowlist. This is a local development build, not a distribution release. The Metal source is compiled by the driver once when the processor initializes.
 
 ## Playback crash regression
 

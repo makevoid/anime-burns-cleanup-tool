@@ -1,10 +1,10 @@
 #!/bin/bash
 # Explicit allowlist: fail if fixtures, demo media, test executables, or other files leak in.
 set -euo pipefail
-app_dir="${1:?Usage: verify-app-bundle.sh '/path/to/Burn Inspector.app'}"
+app_dir="${1:?Usage: verify-app-bundle.sh '/path/to/AnimeBurnsCleanupTool.app'}"
 app_dir="${app_dir%/}"
 executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app_dir/Contents/Info.plist")"
-shader="Contents/Resources/BurnInspector_BurnProcessing.bundle"
+shader="Contents/Resources/AnimeBurnsCleanupTool_BurnProcessing.bundle"
 for required in "Contents/MacOS/$executable" Contents/Resources/THIRD_PARTY_LICENSES.txt Contents/Resources/PrivacyInfo.xcprivacy; do
     test -f "$app_dir/$required" || { printf 'Missing required file: %s\n' "$required" >&2; exit 1; }
 done

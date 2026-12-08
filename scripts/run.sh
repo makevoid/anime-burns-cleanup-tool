@@ -2,4 +2,4 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ./scripts/build.sh
-open "$PWD/dist/Burn Inspector.app"
+open "$PWD/dist/AnimeBurnsCleanupTool.app"

@@ -21,7 +21,7 @@ struct InspectorView: View {
         .frame(minWidth: 560, minHeight: 420)
         .background(Color(nsColor: .underPageBackgroundColor))
         .safeAreaInset(edge: .bottom, spacing: 0) { StatusBar(model: model) }
-        .navigationTitle(model.fileURL?.lastPathComponent ?? (model.original == nil ? "Burn Inspector" : "Pasted Image"))
+        .navigationTitle(model.fileURL?.lastPathComponent ?? (model.original == nil ? "AnimeBurnsCleanupTool" : "Pasted Image"))
         .navigationSubtitle(subtitle)
         .inspector(isPresented: $showInspector) {
             InspectorSidebar(model: model).inspectorColumnWidth(min: 270, ideal: 300, max: 380)
@@ -41,7 +41,7 @@ struct InspectorView: View {
                 RoundedRectangle(cornerRadius: 10).strokeBorder(Color.accentColor, lineWidth: 3).padding(6).allowsHitTesting(false)
             }
         }
-        .alert("Burn Inspector", isPresented: Binding(get: { model.error != nil }, set: { if !$0 { model.error = nil } })) {
+        .alert("AnimeBurnsCleanupTool", isPresented: Binding(get: { model.error != nil }, set: { if !$0 { model.error = nil } })) {
             Button("OK") { model.error = nil }
         } message: { Text(model.error ?? "") }
     }

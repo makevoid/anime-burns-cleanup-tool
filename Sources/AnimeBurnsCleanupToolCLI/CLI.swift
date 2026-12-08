@@ -4,7 +4,7 @@ import BurnProcessing
 import BurnMedia
 
 @main
-struct BurnInspectorCLI {
+struct AnimeBurnsCleanupToolCLI {
     static func main() async {
         do { try await run(Array(CommandLine.arguments.dropFirst())) }
         catch { FileHandle.standardError.write(Data("Error: \(error.localizedDescription)\n".utf8)); exit(1) }
@@ -12,10 +12,10 @@ struct BurnInspectorCLI {
     static func run(_ args: [String]) async throws {
         guard args.count >= 3, ["image", "frame", "video", "demo"].contains(args[0]) else {
             print("""
-            burn-inspector image INPUT OUTPUT.png [--cpu] [--passes N] [--radius N]
-            burn-inspector frame INPUT.mp4 OUTPUT.png [--frame N] [--passes N]
-            burn-inspector video INPUT.mp4 OUTPUT.mp4 [--passes N] [--radius N] [--bitrate N]
-            burn-inspector demo INPUT.mp4 OUTPUT_DIRECTORY [--export-video]
+            anime-burns-cleanup-tool image INPUT OUTPUT.png [--cpu] [--passes N] [--radius N]
+            anime-burns-cleanup-tool frame INPUT.mp4 OUTPUT.png [--frame N] [--passes N]
+            anime-burns-cleanup-tool video INPUT.mp4 OUTPUT.mp4 [--passes N] [--radius N] [--bitrate N]
+            anime-burns-cleanup-tool demo INPUT.mp4 OUTPUT_DIRECTORY [--export-video]
             Metal is required by default; --cpu explicitly selects the reference processor.
             demo extracts three frames, saves original/cleaned PNGs and JSON timings.
             """); return

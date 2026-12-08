@@ -8,8 +8,8 @@ final class ApplicationLifecycle: NSObject, NSApplicationDelegate {
     /// Set once the inspector window exists; URLs that arrive earlier are queued.
     var openFile: ((URL) -> Void)? { didSet { if let openFile, let url = pending.popLast() { pending.removeAll(); openFile(url) } } }
     private var pending = [URL]()
-    /// BURN_INSPECTOR_BACKGROUND=1 lets automated UI checks run without taking focus.
-    private let background = ProcessInfo.processInfo.environment["BURN_INSPECTOR_BACKGROUND"] == "1"
+    /// ANIME_BURNS_CLEANUP_TOOL_BACKGROUND=1 lets automated UI checks run without taking focus.
+    private let background = ProcessInfo.processInfo.environment["ANIME_BURNS_CLEANUP_TOOL_BACKGROUND"] == "1"
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApplication.shared.setActivationPolicy(.regular)
@@ -19,7 +19,7 @@ final class ApplicationLifecycle: NSObject, NSApplicationDelegate {
         DispatchQueue.main.async { [background] in
             let windows = NSApplication.shared.windows.filter { $0.canBecomeMain }
             if !background { windows.first?.makeKeyAndOrderFront(nil) }
-            Logger(subsystem: "com.makevoid.burn-inspector", category: "lifecycle").info("Main windows created: \(windows.count)")
+            Logger(subsystem: "com.makevoid.anime-burns-cleanup-tool", category: "lifecycle").info("Main windows created: \(windows.count)")
         }
     }
     func application(_ application: NSApplication, open urls: [URL]) {

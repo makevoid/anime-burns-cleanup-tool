@@ -41,7 +41,7 @@
 
 | Type | Role |
 | --- | --- |
-| `BurnInspectorApp` | Window scene and Open/Paste commands |
+| `AnimeBurnsCleanupToolApp` | Window scene and Open/Paste commands |
 | `ApplicationLifecycle` | Finder launch/reopen and window activation |
 | `AppServices` | Injectable service composition root |
 | `InspectorViewModel` | Main-actor document lifecycle, settings, preview/render tasks, video transport and user actions |
@@ -52,6 +52,6 @@
 | `ImageCanvas` | Fit/pixel zoom, sample coordinates, original/current comparison |
 | `VideoTransport` | Timestamp-indexed scrubber, frame steps and playback control |
 | `InspectorSidebar` | Inspection controls, cleanup parameters, metrics and export |
-| `BurnInspectorCLI` | Image, frame, video and demo commands for scripts and headless checks |
+| `AnimeBurnsCleanupToolCLI` | Image, frame, video and demo commands for scripts and headless checks |
 
 The UI does not contain pixel-filter equations, container writing or shader code. A different front end can reuse the same library targets.

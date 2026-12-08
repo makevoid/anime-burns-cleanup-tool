@@ -8,7 +8,7 @@ From the repository root:
 ./scripts/run.sh
 ```
 
-The script builds an optimized release app, packages the Metal resource, signs it ad hoc, and opens `dist/Burn Inspector.app`. Subsequent launches can open that app directly. To build without opening it:
+The script builds an optimized release app, packages the Metal resource, signs it ad hoc, and opens `dist/AnimeBurnsCleanupTool.app`. Subsequent launches can open that app directly. To build without opening it:
 
 ```sh
 ./scripts/build.sh

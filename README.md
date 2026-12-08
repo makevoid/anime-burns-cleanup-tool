@@ -1,4 +1,4 @@
-# Burn Inspector for macOS
+# AnimeBurnsCleanupTool for macOS
 
 A native SwiftUI / Metal port of the Burn Inspector reference in `tmp/burn-inspector`. Inspect and reduce subtle chromatic stripes and AI generation burn in images and videos, locally on your Mac.
 
@@ -16,7 +16,7 @@ Requires macOS 14+, Xcode with its Swift toolchain selected, and a Metal-capable
 
 See [usage and scripts](docs/usage.md), [architecture](docs/architecture.md), [class reference](docs/classes.md), [processing pipeline](docs/processing.md), and [validation](docs/validation.md).
 
-For Xcode development and Mac App Store / TestFlight distribution, open **`BurnInspector.xcodeproj`** and select the **Burn Inspector** scheme. See [Xcode setup and publishing](docs/xcode.md) for signing, the app icon, archiving, and bundle verification. The app target uses Release builds and App Sandbox; test/demo assets are excluded from the bundle.
+For Xcode development and Mac App Store / TestFlight distribution, open **`AnimeBurnsCleanupTool.xcodeproj`** and select the **AnimeBurnsCleanupTool** scheme. See [Xcode setup and publishing](docs/xcode.md) for signing, the app icon, archiving, and bundle verification. The app target uses Release builds and App Sandbox; test/demo assets are excluded from the bundle.
 
 ```sh
 ./scripts/test.sh
@@ -24,6 +24,6 @@ For Xcode development and Mac App Store / TestFlight distribution, open **`BurnI
 ./scripts/cli.sh video input.mp4 output-cleaned.mp4 --passes 2
 ```
 
-Demo results are written to ignored `artifacts/` folders; source media in `tmp/demo-sources` is preserved. The packaged app is `dist/Burn Inspector.app`.
+Demo results are written to ignored `artifacts/` folders; source media in `tmp/demo-sources` is preserved. The packaged app is `dist/AnimeBurnsCleanupTool.app`.
 
 Algorithms are adapted from the MIT-licensed reference by yzrkbys. See [third-party license](THIRD_PARTY_LICENSES.txt). The original checkout under `tmp/` is unchanged.

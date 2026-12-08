@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "BurnInspector",
+    name: "AnimeBurnsCleanupTool",
     platforms: [.macOS(.v14)],
     products: [
-        .executable(name: "BurnInspector", targets: ["BurnInspector"]),
-        .executable(name: "burn-inspector", targets: ["BurnInspectorCLI"]),
+        .executable(name: "AnimeBurnsCleanupTool", targets: ["AnimeBurnsCleanupTool"]),
+        .executable(name: "anime-burns-cleanup-tool", targets: ["AnimeBurnsCleanupToolCLI"]),
         .library(name: "BurnCore", targets: ["BurnCore"]),
         .library(name: "BurnProcessing", targets: ["BurnProcessing"]),
         .library(name: "BurnMedia", targets: ["BurnMedia"]),
@@ -17,9 +17,9 @@ let package = Package(
         .target(name: "BurnProcessing", dependencies: ["BurnCore"], resources: [.copy("Resources/Bilateral.metal")]),
         .target(name: "BurnMedia", dependencies: ["BurnCore"]),
         .target(name: "BurnPlayback", linkerSettings: [.linkedFramework("AVKit")]),
-        .executableTarget(name: "BurnInspector", dependencies: ["BurnCore", "BurnProcessing", "BurnMedia", "BurnPlayback"]),
-        .executableTarget(name: "BurnInspectorCLI", dependencies: ["BurnCore", "BurnProcessing", "BurnMedia"]),
-        .testTarget(name: "BurnInspectorTests", dependencies: ["BurnCore", "BurnProcessing", "BurnMedia", "BurnPlayback"])
+        .executableTarget(name: "AnimeBurnsCleanupTool", dependencies: ["BurnCore", "BurnProcessing", "BurnMedia", "BurnPlayback"]),
+        .executableTarget(name: "AnimeBurnsCleanupToolCLI", dependencies: ["BurnCore", "BurnProcessing", "BurnMedia"]),
+        .testTarget(name: "AnimeBurnsCleanupToolTests", dependencies: ["BurnCore", "BurnProcessing", "BurnMedia", "BurnPlayback"])
     ],
     swiftLanguageModes: [.v5]
 )
