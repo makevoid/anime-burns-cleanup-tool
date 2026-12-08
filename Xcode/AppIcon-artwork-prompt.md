@@ -1,0 +1,17 @@
+PURPOSE: A macOS app icon for "Burn Inspector", a tool that removes faint chromatic stripes and AI-generation "burn" artifacts from anime images and video using a before/after comparison slider. Square 1024x1024 canvas, the icon itself is a single rounded-square (macOS squircle) tile centered with even transparent-looking black margin around it, matching the style of a sibling app icon: a cute anime girl portrait filling a squircle with a white circular badge in the lower-right corner.
+
+SUBJECT: Head-and-shoulders close-up of one cheerful anime girl facing the viewer, slight head tilt, gentle closed-mouth smile, large expressive amber-gold eyes with bright highlights, shoulder-length silver-lavender hair with soft bangs, wearing a deep indigo hoodie. Her face fills most of the tile, cropped at the shoulders.
+
+LAYOUT: A vertical before/after comparison divider runs straight down the exact center of the tile, splitting the portrait into a left half and a right half. On the divider, at eye height, sits a round white slider handle (a white circle with a subtle drop shadow) containing two small dark-grey chevrons pointing left and right ("< >"). LEFT HALF ("before", burned): the same illustration rendered in blown-out NEON colours: hot magenta and electric cyan hair, glowing acid-lime and violet shading on the skin, fluorescent pink-purple background, over-saturated and glowing, with thin diagonal rainbow chromatic stripes running across it, like an over-burned AI render. RIGHT HALF ("after", clean): the same illustration in natural, normal colours: soft silver-lavender hair, natural peach skin tones, the warm peach-to-orange background, smooth crisp cel shading, no stripes. The contrast between neon left and natural right must be strong and obvious at small icon size. The character drawing lines up seamlessly across the divider; only the artifact treatment changes. In the lower-right corner of the tile, a white circular badge containing a simple orange sparkle/magic-wand glyph, the same size and placement as a chat badge would occupy.
+
+STYLE: Polished modern anime key-visual illustration, clean line art, soft cel shading with gentle gradients, high-end macOS app icon finish. Hand-painted 2D anime illustration, not a photograph and not a 3D render.
+
+PALETTE: Right half background inside the tile is a warm gradient from soft peach (#FFC79A) at top-left to vivid orange-red (#FF6A3D) at bottom-right. Hoodie deep indigo (#3B3F8F). Slider handle and badge pure white (#FFFFFF); badge glyph orange (#F26B3A). Left half neon palette: hot magenta (#FF2BD6), electric cyan (#00F0FF), acid lime (#B6FF2E), ultraviolet (#7A2BFF).
+
+TEXT: none. No letters, words or numbers anywhere.
+
+LIGHT: Soft frontal key light from the upper left, warm rim light on the hair, subtle shadow under the slider handle and the badge.
+
+TECHNICAL: The squircle tile has continuous macOS-style rounded corners and occupies about 82% of the canvas, centered, with flat uniform pure black (#000000) outside the tile. The tile edge is hard and sharp: no glow, no blur, no halo, no vignette bleeding outside the squircle. The divider line is a thin crisp white line, full tile height.
+
+EXCLUDE: no glow or blur outside the tile, no text, no logos, no watermark, no signature, no extra characters, no headphones, no speech bubble, no frame or border outside the squircle, no photorealism, no 3D render.

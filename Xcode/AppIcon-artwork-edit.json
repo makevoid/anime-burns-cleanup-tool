@@ -1,0 +1,16 @@
+{
+  "prompt": "EDIT: Redraw only the girl's eyes and the area between them so the two eyes sit closer together, at natural anime proportions: move the left eye and the right eye each inward toward the nose so the gap between the inner corners of the eyes is about one eye-width. Keep both eyes the same size, the same amber-gold colour, the same highlights, lashes and expression, and level with each other.\nKEEP: Everything else exactly as in the reference: the vertical divider line exactly in the centre, the round white slider handle with \"< >\" chevrons sitting on the divider at eye height between the eyes, the neon magenta/cyan/lime treatment with diagonal rainbow stripes on the left half, the natural colours on the right half, hair, smile, hoodie, background, badge, the rounded-square tile and black margin.\nThe left eye stays on the neon left half and the right eye stays on the natural right half.\nEXCLUDE: no text, no change to composition, no extra characters, no change to the slider handle.\n",
+  "image_urls": [
+    "/Users/makevoid/apps/anime-burns-cleanup-tool/Xcode/AppIcon-artwork.png"
+  ],
+  "mask_url": "mask.png",
+  "image_size": {
+    "width": 1024,
+    "height": 1024
+  },
+  "quality": "high",
+  "reasoning_effort": "high",
+  "num_images": 2,
+  "output_format": "png",
+  "request_id": "01a254c0-299f-7342-a431-6ce12822f1bc"
+}

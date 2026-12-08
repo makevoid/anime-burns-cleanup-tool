@@ -48,6 +48,7 @@ WebM/MKV/AVI and codecs outside AVFoundation support are not normalized automati
 | `scripts/validate-demos.sh` | Process three frames from each `tmp/demo-sources/*.mp4`, save original/cleaned PNGs and JSON timings |
 | `scripts/validate-demos.sh --export-video` | Also process each entire demo video and report end-to-end FPS |
 | `scripts/verify-video.sh INPUT OUTPUT` | Optional ffmpeg/ffprobe decode, metadata and AAC-packet verification |
+| `scripts/make-app-icon.py ARTWORK.png` | Re-mask a 1024² artwork (source: `Xcode/AppIcon-artwork.png`) into the AppIcon asset set and `Xcode/AppIcon.icns`; needs Pillow |
 
 ```sh
 # Clean an image using Metal.
