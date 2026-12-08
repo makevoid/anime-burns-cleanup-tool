@@ -1,8 +1,12 @@
-<img src="Xcode/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" alt="AnimeBurnsCleanupTool app icon" width="128" height="128">
+<p align="center">
+  <img src="Xcode/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" alt="AnimeBurnsCleanupTool app icon" width="128" height="128">
+</p>
 
-# AnimeBurnsCleanupTool for macOS
+<h1 align="center">AnimeBurnsCleanupTool for macOS</h1>
 
+<p align="center">
 A native macOS app and command-line tool for inspecting and reducing subtle chromatic stripes and AI generation burn in images and videos. Built with SwiftUI, Metal, and Apple's media frameworks. All processing runs locally; media is never uploaded.
+</p>
 
 The processing algorithms are adapted from [Burn Inspector](https://github.com/yzrkbys/burn-inspector) by yzrkbys. This repository builds independently; you do not need the original JavaScript/Electron project.
 
